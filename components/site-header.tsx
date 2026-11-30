@@ -87,7 +87,7 @@ export function SiteHeader({
 
             <Link href="/" aria-label="Casa Wiki" className="flex items-center">
               <Image
-                src="/casa-wiki-logo-azul.png"
+                src="/casa-wiki-logo-oficial.png"
                 alt="Casa Wiki"
                 width={1774}
                 height={887}
@@ -232,7 +232,7 @@ export function SiteHeader({
             <div className="flex items-center justify-between">
               <Link href="/" onClick={() => setMenuOpen(false)} aria-label="Casa Wiki">
                 <Image
-                  src="/casa-wiki-logo-azul.png"
+                  src="/casa-wiki-logo-oficial.png"
                   alt="Casa Wiki"
                   width={1774}
                   height={887}

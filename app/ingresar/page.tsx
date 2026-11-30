@@ -106,7 +106,7 @@ export default async function IngresarPage() {
         <div className="flex flex-col items-center justify-center px-6 py-10 md:px-12 md:py-14">
           <div className="flex flex-col items-center text-center">
             <Image
-              src="/casa-wiki-logo-azul.png"
+              src="/casa-wiki-logo-oficial.png"
               alt="Casa Wiki"
               width={1774}
               height={887}

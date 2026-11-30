@@ -10,7 +10,7 @@ export function SiteFooter() {
         <div className="lg:col-span-2">
           <Link href="/" aria-label="Casa Wiki" className="inline-flex">
             <Image
-              src="/casa-wiki-logo-azul.png"
+              src="/casa-wiki-logo-oficial.png"
               alt="Casa Wiki"
               width={1774}
               height={887}
