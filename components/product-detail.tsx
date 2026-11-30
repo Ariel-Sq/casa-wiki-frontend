@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import {
+  ArrowLeft,
   Check,
   ChevronDown,
   Minus,
@@ -71,6 +72,12 @@ export function ProductDetail({ product }: { product: ProductView }) {
 
   return (
     <div className="shell py-7">
+      <Link
+        href="/catalogo"
+        className="mb-4 inline-flex items-center gap-2 text-[11.5px] font-medium text-muted transition-colors hover:text-olive-dark"
+      >
+        <ArrowLeft className="size-3.5" /> Volver al catálogo
+      </Link>
       <nav className="flex flex-wrap items-center gap-2 text-[11px] text-muted">
         <Link href="/" className="hover:text-olive-dark">Inicio</Link>
         <span>/</span>
