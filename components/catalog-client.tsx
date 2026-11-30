@@ -105,6 +105,11 @@ export function CatalogClient({
     setPage(1);
   }
 
+  function goToPage(next: number) {
+    setPage(next);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
   const filters = (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -441,7 +446,7 @@ export function CatalogClient({
               <button
                 type="button"
                 disabled={currentPage === 1}
-                onClick={() => setPage(currentPage - 1)}
+                onClick={() => goToPage(currentPage - 1)}
                 className="rounded-full border border-line px-3.5 py-2 text-[11.5px] disabled:opacity-40"
               >
                 Anterior
@@ -450,7 +455,7 @@ export function CatalogClient({
                 <button
                   key={index}
                   type="button"
-                  onClick={() => setPage(index + 1)}
+                  onClick={() => goToPage(index + 1)}
                   className={cn(
                     'grid size-9 place-items-center rounded-full border text-[12px]',
                     currentPage === index + 1
@@ -464,7 +469,7 @@ export function CatalogClient({
               <button
                 type="button"
                 disabled={currentPage === pages}
-                onClick={() => setPage(currentPage + 1)}
+                onClick={() => goToPage(currentPage + 1)}
                 className="rounded-full border border-line px-3.5 py-2 text-[11.5px] disabled:opacity-40"
               >
                 Siguiente
