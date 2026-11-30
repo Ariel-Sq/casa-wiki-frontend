@@ -361,7 +361,7 @@ export default async function HomePage() {
                 <div>
                   <h3 className="text-[13.5px] font-semibold">Álamo macizo</h3>
                   <p className="text-[12.5px] leading-snug text-muted">
-                    Una sola madera, sin mezclas ni atajos.
+                    La calidez del álamo de siempre, con líneas actuales y una calidad que perdura.
                   </p>
                 </div>
               </div>
