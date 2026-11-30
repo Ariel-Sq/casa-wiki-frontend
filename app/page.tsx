@@ -61,6 +61,10 @@ export default async function HomePage() {
   const featured = products.filter((product) => product.featured);
   const gridProducts = (featured.length ? featured : products).slice(0, 8);
   const heroProduct =
+    products.find(
+      (product) =>
+        product.slug === 'combo-mesa-ovalada-alamo-sillas-bali-tapizadas',
+    ) ??
     products.find((product) => product.slug.includes('mesa-comedor-carpintera')) ??
     products.find((product) => product.categorySlug === 'mesas-de-comedor') ??
     products[0];
