@@ -71,7 +71,7 @@ export default async function ConfirmationPage({
     <div className="shell py-10">
       <div className="flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em]">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-olive-pale px-3 py-1.5 text-olive-dark">
-          <span className="size-1.5 rounded-full bg-whatsapp" /> Coordinando por WhatsApp
+          <span className="size-1.5 rounded-full bg-olive" /> Coordinando por WhatsApp
         </span>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-muted">
           <ShieldCheck className="size-3.5" /> Transacción segura · Ref. CW-{reference}

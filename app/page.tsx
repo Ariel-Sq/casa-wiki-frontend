@@ -184,7 +184,7 @@ export default async function HomePage() {
               },
               {
                 icon: WhatsAppIcon,
-                iconClass: 'bg-whatsapp-soft text-whatsapp',
+                iconClass: 'bg-olive-soft text-olive-dark',
                 title: 'Coordinación por WhatsApp',
                 copy: 'Atención directa de Casa Wiki, entregas y armado coordinados.',
               },

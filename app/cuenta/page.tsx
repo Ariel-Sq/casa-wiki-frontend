@@ -66,7 +66,7 @@ export default async function CuentaPage() {
             </p>
             <a
               href="https://wa.me/5491145892000"
-              className="btn mt-3 w-full bg-whatsapp py-2.5 text-[11px] text-white hover:bg-whatsapp-dark"
+              className="btn btn-primary mt-3 w-full py-2.5 text-[11px]"
             >
               <WhatsAppIcon className="size-3.5" />
               WhatsApp
