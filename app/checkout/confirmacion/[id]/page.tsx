@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   Mail,
   MapPin,
-  MessageCircle,
   Package,
   Phone,
   ShieldCheck,
@@ -20,6 +19,7 @@ import type { OrderStatus } from '@/lib/types';
 import { formatPrice } from '@/lib/utils';
 import { whatsappUrl } from '@/lib/whatsapp';
 import { PrintButton } from '@/components/print-button';
+import { WhatsAppIcon } from '@/components/whatsapp-icon';
 
 export const dynamic = 'force-dynamic';
 
@@ -70,7 +70,7 @@ export default async function ConfirmationPage({
     <div className="shell py-10">
       <div className="flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em]">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-olive-pale px-3 py-1.5 text-olive-dark">
-          <span className="size-1.5 rounded-full bg-olive" /> Coordinando por WhatsApp
+          <span className="size-1.5 rounded-full bg-whatsapp" /> Coordinando por WhatsApp
         </span>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-muted">
           <ShieldCheck className="size-3.5" /> Transacción segura · Ref. CW-{reference}
@@ -102,8 +102,8 @@ export default async function ConfirmationPage({
 
       <section className="mt-7 flex flex-col items-start justify-between gap-5 rounded-2xl bg-surface-low p-6 md:flex-row md:items-center md:p-8">
         <div className="flex items-start gap-4">
-          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-olive text-white">
-            <MessageCircle className="size-5" />
+          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-whatsapp text-white">
+            <WhatsAppIcon className="size-5" />
           </span>
           <div>
             <p className="text-[9.5px] font-semibold uppercase tracking-[0.16em] text-olive-dark">
@@ -123,9 +123,9 @@ export default async function ConfirmationPage({
           href={whatsappUrl(message)}
           target="_blank"
           rel="noreferrer"
-          className="btn btn-primary shrink-0 px-6 py-3.5 text-[11.5px] uppercase tracking-[0.06em]"
+          className="btn shrink-0 bg-whatsapp px-6 py-3.5 text-[11.5px] uppercase tracking-[0.06em] text-white hover:bg-whatsapp-dark"
         >
-          <MessageCircle className="size-4" />
+          <WhatsAppIcon className="size-4" />
           Iniciar coordinación
         </a>
       </section>
@@ -277,9 +277,9 @@ export default async function ConfirmationPage({
               href={whatsappUrl(message)}
               target="_blank"
               rel="noreferrer"
-              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-olive-pale py-2.5 text-[11px] font-semibold text-olive-dark hover:bg-olive-soft"
+              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-whatsapp-soft py-2.5 text-[11px] font-semibold text-whatsapp-dark hover:bg-whatsapp/20"
             >
-              <MessageCircle className="size-3.5" /> WhatsApp oficial de soporte
+              <WhatsAppIcon className="size-3.5" /> WhatsApp oficial de soporte
             </a>
           </section>
 

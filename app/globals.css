@@ -15,6 +15,9 @@
   --color-clay: #2f6fa8;
   --color-terracotta: #133c72;
   --color-cream: #eaf3fa;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-dark: #128c7e;
+  --color-whatsapp-soft: #dcf8c6;
 
   --font-display: var(--font-playfair), Georgia, 'Times New Roman', serif;
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;

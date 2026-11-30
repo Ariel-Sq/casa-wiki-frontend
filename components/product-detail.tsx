@@ -4,7 +4,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import {
-  ArrowRight,
   Check,
   ChevronDown,
   Minus,
@@ -18,6 +17,7 @@ import {
 import { useCart } from './cart-provider';
 import { cn, formatPrice } from '@/lib/utils';
 import { productInquiryUrl } from '@/lib/whatsapp';
+import { WhatsAppIcon } from './whatsapp-icon';
 
 export interface ProductView {
   id: string;
@@ -245,10 +245,10 @@ export function ProductDetail({ product }: { product: ProductView }) {
             href={productInquiryUrl(product.name, variation?.price, variation?.attributes?.material)}
             target="_blank"
             rel="noreferrer"
-            className="btn btn-outline mt-3 w-full py-3 text-[12px]"
+            className="btn mt-3 w-full border border-whatsapp py-3 text-[12px] text-whatsapp hover:bg-whatsapp hover:text-white"
           >
+            <WhatsAppIcon className="size-4" />
             Consultar por WhatsApp
-            <ArrowRight className="size-4" />
           </a>
 
           <div className="mt-6 grid grid-cols-3 gap-2 border-y border-line py-4 text-center">

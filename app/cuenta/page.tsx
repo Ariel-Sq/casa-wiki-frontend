@@ -7,6 +7,7 @@ import { ArrowRight, Leaf, Package, Sparkles } from 'lucide-react';
 import { authOptions } from '@/lib/auth';
 import { getOrders } from '@/lib/orders';
 import { formatPrice } from '@/lib/utils';
+import { WhatsAppIcon } from '@/components/whatsapp-icon';
 
 export const dynamic = 'force-dynamic';
 
@@ -65,8 +66,9 @@ export default async function CuentaPage() {
             </p>
             <a
               href="https://wa.me/5491145892000"
-              className="btn btn-primary mt-3 w-full py-2.5 text-[11px]"
+              className="btn mt-3 w-full bg-whatsapp py-2.5 text-[11px] text-white hover:bg-whatsapp-dark"
             >
+              <WhatsAppIcon className="size-3.5" />
               WhatsApp
             </a>
           </div>

@@ -4,12 +4,12 @@ import {
   ArrowRight,
   ArrowUpRight,
   CalendarDays,
-  MessageCircle,
   ShieldCheck,
   Sparkles,
   TreePine,
 } from 'lucide-react';
 import { ProductCard } from '@/components/product-card';
+import { WhatsAppIcon } from '@/components/whatsapp-icon';
 import { getFeaturedProducts } from '@/lib/products';
 import { whatsappUrl } from '@/lib/whatsapp';
 
@@ -124,16 +124,19 @@ export default async function HomePage() {
             {[
               {
                 icon: TreePine,
+                iconClass: 'bg-olive-soft text-olive-dark',
                 title: 'Álamo macizo',
                 copy: 'Muebles de álamo macizo, fabricados en Argentina.',
               },
               {
                 icon: ShieldCheck,
+                iconClass: 'bg-olive-soft text-olive-dark',
                 title: 'Garantía 6 Meses',
                 copy: 'Cobertura sobre estructura y terminación.',
               },
               {
-                icon: MessageCircle,
+                icon: WhatsAppIcon,
+                iconClass: 'bg-whatsapp-soft text-whatsapp',
                 title: 'Coordinación por WhatsApp',
                 copy: 'Atención directa de Casa Wiki, entregas y armado coordinados.',
               },
@@ -142,7 +145,7 @@ export default async function HomePage() {
                 key={item.title}
                 className="flex items-center gap-4 rounded-xl border border-line bg-surface p-5 shadow-soft"
               >
-                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-olive-soft text-olive-dark">
+                <span className={`grid size-12 shrink-0 place-items-center rounded-full ${item.iconClass}`}>
                   <item.icon className="size-6" />
                 </span>
                 <div>

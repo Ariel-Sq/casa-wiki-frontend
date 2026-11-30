@@ -16,6 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { useCart } from './cart-provider';
+import { WhatsAppIcon } from './whatsapp-icon';
 import { cn } from '@/lib/utils';
 
 const NAV = [
@@ -69,7 +70,7 @@ export function SiteHeader({
           <span className="hidden md:inline text-white/40">·</span>
           <span>6 cuotas sin interés con todos los bancos</span>
           <span className="hidden md:inline text-white/40">·</span>
-          <span className="hidden md:inline">Coordinación por WhatsApp</span>
+          <span className="hidden md:inline-flex items-center gap-1.5 text-whatsapp"><WhatsAppIcon className="size-3" /> Coordinación por WhatsApp</span>
         </div>
       </div>
 
@@ -267,10 +268,11 @@ export function SiteHeader({
             </p>
             <a
               href="https://wa.me/5491145892000"
-              className="btn btn-primary mt-6 w-full"
+              className="btn mt-6 w-full bg-whatsapp text-white hover:bg-whatsapp-dark"
               target="_blank"
               rel="noreferrer"
             >
+              <WhatsAppIcon className="size-4" />
               Coordinar por WhatsApp
             </a>
           </div>

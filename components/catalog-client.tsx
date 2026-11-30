@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { useCart } from './cart-provider';
+import { WhatsAppIcon } from './whatsapp-icon';
 import type { CatalogProduct } from '@/lib/products';
 import type { Category } from '@/lib/types';
 import { cn, formatPrice } from '@/lib/utils';
@@ -197,13 +198,14 @@ export function CatalogClient({
       <div className="rounded-xl bg-olive-pale p-4">
         <p className="text-[12px] font-semibold text-olive-dark">¿Dudas con las medidas?</p>
         <p className="mt-1 text-[11px] leading-snug text-olive-dark/80">
-          Nuestros arquitectos te asesoran sin costo en la elección de maderas y
+          Nuestro equipo te asesora sin costo en la elección de maderas y
           proporciones.
         </p>
         <a
           href="https://wa.me/5491145892000"
-          className="btn btn-primary mt-3 w-full py-2.5 text-[11px] uppercase tracking-[0.08em]"
+          className="btn mt-3 w-full bg-whatsapp py-2.5 text-[11px] uppercase tracking-[0.08em] text-white hover:bg-whatsapp-dark"
         >
+          <WhatsAppIcon className="size-3.5" />
           Chatear por WhatsApp
         </a>
       </div>
@@ -497,8 +499,9 @@ export function CatalogClient({
             </div>
             <a
               href="https://wa.me/5491145892000"
-              className="btn btn-primary shrink-0 px-6 py-3 text-[11.5px] uppercase tracking-[0.08em]"
+              className="btn shrink-0 bg-whatsapp px-6 py-3 text-[11.5px] uppercase tracking-[0.08em] text-white hover:bg-whatsapp-dark"
             >
+              <WhatsAppIcon className="size-4" />
               Chatear por WhatsApp
             </a>
           </div>

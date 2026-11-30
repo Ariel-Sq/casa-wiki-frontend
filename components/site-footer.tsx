@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Instagram, Mail, MessageCircle, ShieldCheck, Hammer } from 'lucide-react';
+import { Instagram, Mail, ShieldCheck, Hammer } from 'lucide-react';
+import { WhatsAppIcon } from './whatsapp-icon';
 import { NewsletterForm } from './newsletter-form';
 
 export function SiteFooter() {
@@ -62,8 +63,8 @@ export function SiteFooter() {
           </p>
           <NewsletterForm />
           <div className="mt-5 flex items-center gap-3 text-muted">
-            <a href="https://wa.me/5491145892000" aria-label="WhatsApp" className="hover:text-olive-dark">
-              <MessageCircle className="size-4.5" />
+            <a href="https://wa.me/5491145892000" aria-label="WhatsApp" className="text-whatsapp hover:text-whatsapp-dark">
+              <WhatsAppIcon className="size-4.5" />
             </a>
             <a href="https://instagram.com" aria-label="Instagram" className="hover:text-olive-dark">
               <Instagram className="size-4.5" />

@@ -7,12 +7,12 @@ import {
   ArrowLeft,
   BadgeCheck,
   Leaf,
-  MessageCircle,
   Sparkles,
   UserRound,
 } from 'lucide-react';
 import { authOptions } from '@/lib/auth';
 import { LoginPanel } from '@/components/login-panel';
+import { WhatsAppIcon } from '@/components/whatsapp-icon';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,22 +24,26 @@ export const metadata: Metadata = {
 
 const BENEFITS = [
   {
-    icon: MessageCircle,
+    icon: WhatsAppIcon,
+    iconClass: 'bg-whatsapp/15 text-whatsapp',
     title: 'Coordinación por WhatsApp',
     copy: 'Confirmación de entregas, horarios y armado con nosotros.',
   },
   {
     icon: BadgeCheck,
+    iconClass: 'bg-white/12 text-olive-soft',
     title: 'Seguimiento de pedidos',
     copy: 'Consultá el estado y el historial de tus compras desde tu cuenta.',
   },
   {
     icon: UserRound,
+    iconClass: 'bg-white/12 text-olive-soft',
     title: 'Tus datos guardados',
     copy: 'Direcciones y datos de contacto listos para tu próxima compra.',
   },
   {
     icon: Sparkles,
+    iconClass: 'bg-white/12 text-olive-soft',
     title: 'Atención personalizada',
     copy: 'Asesoramiento en medidas, materiales y terminaciones.',
   },
@@ -81,7 +85,7 @@ export default async function IngresarPage() {
             <ul className="mt-8 space-y-5">
               {BENEFITS.map((benefit) => (
                 <li key={benefit.title} className="flex gap-3.5">
-                  <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-full bg-white/12 text-olive-soft">
+                  <span className={`mt-0.5 grid size-9 shrink-0 place-items-center rounded-full ${benefit.iconClass}`}>
                     <benefit.icon className="size-4.5" />
                   </span>
                   <div>

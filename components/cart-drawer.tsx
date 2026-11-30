@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useEffect } from 'react';
 import { Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { useCart } from './cart-provider';
+import { WhatsAppIcon } from './whatsapp-icon';
 import { MAX_INSTALLMENTS } from '@/lib/constants';
 import { formatPrice } from '@/lib/utils';
 
@@ -168,6 +169,7 @@ export function CartDrawer() {
             </div>
 
             <div className="mt-4 rounded-lg bg-olive-pale px-3 py-2.5 text-[11.5px] leading-snug text-olive-dark">
+              <WhatsAppIcon className="mr-1 inline size-3.5 align-[-2px] text-whatsapp" />
               <strong>Seguimiento por WhatsApp:</strong> coordinamos entrega y horarios de
               forma personalizada apenas confirmás tu compra.
             </div>

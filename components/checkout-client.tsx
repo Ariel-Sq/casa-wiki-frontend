@@ -10,13 +10,13 @@ import {
   CreditCard,
   Loader2,
   Lock,
-  MessageCircle,
   ShieldCheck,
   Store,
   Truck,
 } from 'lucide-react';
 import { createCheckoutAction, type CheckoutInput } from '@/app/actions/checkout';
 import { useCart } from './cart-provider';
+import { WhatsAppIcon } from './whatsapp-icon';
 import { MAX_INSTALLMENTS, MERCADOPAGO_SURCHARGE_RATE } from '@/lib/constants';
 import { cn, formatPrice } from '@/lib/utils';
 
@@ -234,7 +234,7 @@ export function CheckoutClient({ defaultEmail }: { defaultEmail: string }) {
                   : 'border-line hover:border-olive/60',
               )}
             >
-              <MessageCircle className="mt-0.5 size-5 text-olive-dark" />
+              <WhatsAppIcon className="mt-0.5 size-5 text-whatsapp" />
               <span className="flex-1">
                 <span className="flex items-center justify-between gap-2">
                   <span className="text-[13px] font-semibold">
@@ -383,7 +383,7 @@ export function CheckoutClient({ defaultEmail }: { defaultEmail: string }) {
               <Check className="size-3.5 text-olive-dark" /> Garantía de 6 meses
             </p>
             <p className="flex items-center gap-2">
-              <MessageCircle className="size-3.5 text-olive-dark" /> Seguimiento por WhatsApp
+              <WhatsAppIcon className="size-3.5 text-whatsapp" /> Seguimiento por WhatsApp
             </p>
           </div>
         </div>
