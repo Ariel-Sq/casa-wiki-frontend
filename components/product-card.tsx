@@ -7,6 +7,7 @@ import { ArrowUpRight, Plus } from 'lucide-react';
 import { useCart } from './cart-provider';
 import type { CatalogProduct } from '@/lib/products';
 import { formatPrice } from '@/lib/utils';
+import { cardPrice } from '@/lib/pricing';
 
 export function ProductCard({
   product,
@@ -83,11 +84,15 @@ export function ProductCard({
           <p className="mt-0.5 text-[11.5px] text-muted">{product.material}</p>
         )}
 
-        <div className="mt-2.5 flex items-baseline gap-2">
+        <div className="mt-2.5 flex flex-wrap items-baseline gap-2">
           <p className="text-[16px] font-semibold">{formatPrice(product.price)}</p>
+          <span className="rounded-full bg-olive-pale px-2 py-0.5 text-[9px] font-semibold text-olive-dark">
+            20% OFF efectivo/transf.
+          </span>
         </div>
         <p className="mt-0.5 text-[10.5px] text-muted">
-          6 cuotas sin interés de {formatPrice(product.price / 6)}
+          Tarjeta {formatPrice(cardPrice(product.price))} · 6 cuotas fijas de{' '}
+          {formatPrice(cardPrice(product.price) / 6)}
         </p>
 
         <button

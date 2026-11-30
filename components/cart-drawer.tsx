@@ -8,6 +8,7 @@ import { useCart } from './cart-provider';
 import { WhatsAppIcon } from './whatsapp-icon';
 import { MAX_INSTALLMENTS } from '@/lib/constants';
 import { formatPrice } from '@/lib/utils';
+import { cardPrice } from '@/lib/pricing';
 
 export function CartDrawer() {
   const { cart, open, setOpen, pending, error, update, remove } = useCart();
@@ -22,6 +23,8 @@ export function CartDrawer() {
   }, [open]);
 
   if (!open) return null;
+
+  const cardTotal = cardPrice(cart.subtotal);
 
   return (
     <div className="fixed inset-0 z-50">
@@ -174,17 +177,25 @@ export function CartDrawer() {
               forma personalizada apenas confirmás tu compra.
             </div>
 
-            <div className="mt-4 flex items-end justify-between">
-              <div>
-                <p className="text-[13px] font-semibold">Total Final</p>
-                <p className="text-[11px] text-muted">
-                  o {MAX_INSTALLMENTS} cuotas sin interés de{' '}
-                  {formatPrice(cart.subtotal / MAX_INSTALLMENTS)}
+            <div className="mt-4 space-y-2">
+              <div className="flex items-end justify-between">
+                <div>
+                  <p className="text-[13px] font-semibold">Efectivo o transferencia</p>
+                  <p className="text-[10.5px] text-muted">20% OFF incluido</p>
+                </div>
+                <p className="font-display text-[28px] leading-none">
+                  {formatPrice(cart.subtotal)}
                 </p>
               </div>
-              <p className="font-display text-[28px] leading-none">
-                {formatPrice(cart.subtotal)}
-              </p>
+              <div className="rounded-lg bg-surface-mid px-3 py-2 text-[11px] text-muted">
+                <div className="flex justify-between gap-2">
+                  <span>Tarjeta</span>
+                  <span className="font-semibold text-ink">{formatPrice(cardTotal)}</span>
+                </div>
+                <p className="text-right text-[10.5px]">
+                  6 cuotas fijas de {formatPrice(cardTotal / MAX_INSTALLMENTS)}
+                </p>
+              </div>
             </div>
 
             <Link

@@ -11,6 +11,7 @@ import { ProductCard } from '@/components/product-card';
 import { WhatsAppIcon } from '@/components/whatsapp-icon';
 import { getCatalogProducts } from '@/lib/products';
 import { formatPrice } from '@/lib/utils';
+import { cardPrice } from '@/lib/pricing';
 import { whatsappUrl } from '@/lib/whatsapp';
 
 export const dynamic = 'force-dynamic';
@@ -141,6 +142,10 @@ export default async function HomePage() {
                         </p>
                         <p className="mt-0.5 text-[11px] text-muted">
                           {heroProduct.material}
+                        </p>
+                        <p className="mt-0.5 text-[9.5px] text-muted">
+                          20% OFF efectivo/transf. · Tarjeta{' '}
+                          {formatPrice(cardPrice(heroProduct.price))}
                         </p>
                       </div>
                       <p className="shrink-0 text-[15px] font-semibold">

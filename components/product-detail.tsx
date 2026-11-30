@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { useCart } from './cart-provider';
 import { cn, formatPrice } from '@/lib/utils';
+import { cardPrice } from '@/lib/pricing';
 import { productInquiryUrl } from '@/lib/whatsapp';
 import { WhatsAppIcon } from './whatsapp-icon';
 
@@ -139,10 +140,13 @@ export function ProductDetail({ product }: { product: ProductView }) {
             <p className="font-display text-[32px] leading-none">
               {formatPrice(variation?.price ?? 0)}
             </p>
-
+            <span className="mb-1 rounded-full bg-olive-pale px-2.5 py-1 text-[10px] font-semibold text-olive-dark">
+              20% OFF en efectivo o transferencia
+            </span>
           </div>
           <p className="mt-1 text-[12px] text-muted">
-            6 cuotas sin interés de {formatPrice((variation?.price ?? 0) / 6)}
+            Tarjeta: {formatPrice(cardPrice(variation?.price ?? 0))} · 6 cuotas fijas de{' '}
+            {formatPrice(cardPrice(variation?.price ?? 0) / 6)}
           </p>
 
           <p

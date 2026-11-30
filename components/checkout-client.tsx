@@ -19,6 +19,7 @@ import { useCart } from './cart-provider';
 import { WhatsAppIcon } from './whatsapp-icon';
 import { MAX_INSTALLMENTS, MERCADOPAGO_SURCHARGE_RATE } from '@/lib/constants';
 import { cn, formatPrice } from '@/lib/utils';
+import { cardPrice } from '@/lib/pricing';
 
 export function CheckoutClient({ defaultEmail }: { defaultEmail: string }) {
   const { cart, pending: cartPending } = useCart();
@@ -35,9 +36,9 @@ export function CheckoutClient({ defaultEmail }: { defaultEmail: string }) {
   const [error, setError] = useState<string | null>(null);
   const idempotencyKey = useMemo(() => crypto.randomUUID(), []);
 
-  const surcharge =
-    payment === 'mercadopago' ? Math.round(cart.subtotal * MERCADOPAGO_SURCHARGE_RATE) : 0;
-  const total = cart.subtotal + surcharge;
+  const cardTotal = cardPrice(cart.subtotal);
+  const surcharge = cardTotal - cart.subtotal;
+  const total = payment === 'mercadopago' ? cardTotal : cart.subtotal;
 
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
@@ -279,7 +280,7 @@ export function CheckoutClient({ defaultEmail }: { defaultEmail: string }) {
                 </span>
                 <span className="mt-1 block text-[11.5px] leading-snug text-muted">
                   {mpEnabled
-                    ? `Pagás ahora con MercadoPago en hasta ${MAX_INSTALLMENTS} cuotas. El recargo corresponde al precio de lista.`
+                    ? `Pagás ahora con MercadoPago en ${MAX_INSTALLMENTS} cuotas fijas. El recargo del 25% corresponde al precio de lista.`
                     : 'Estamos habilitando los pagos con tarjeta. Por ahora coordinamos transferencia o efectivo por WhatsApp.'}
                 </span>
               </span>
@@ -334,16 +335,16 @@ export function CheckoutClient({ defaultEmail }: { defaultEmail: string }) {
 
           <div className="mt-5 space-y-2 border-t border-line pt-4 text-[12.5px]">
             <div className="flex justify-between">
-              <span className="text-muted">Subtotal</span>
+              <span className="text-muted">Subtotal (efectivo o transferencia)</span>
               <span>{formatPrice(cart.subtotal)}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-muted">Envío</span>
               <span className="font-semibold text-olive-dark">A coordinar</span>
             </div>
-            {surcharge > 0 && (
+            {surcharge > 0 && payment === 'mercadopago' && (
               <div className="flex justify-between">
-                <span className="text-muted">Recargo MercadoPago</span>
+                <span className="text-muted">Recargo tarjeta (25%)</span>
                 <span>{formatPrice(surcharge)}</span>
               </div>
             )}
@@ -351,11 +352,11 @@ export function CheckoutClient({ defaultEmail }: { defaultEmail: string }) {
               <span className="text-[13px] font-semibold">Total</span>
               <span className="font-display text-[28px] leading-none">{formatPrice(total)}</span>
             </div>
-            {payment === 'offline' && (
-              <p className="text-right text-[10.5px] text-muted">
-                o {MAX_INSTALLMENTS} cuotas sin interés de {formatPrice(total / MAX_INSTALLMENTS)}
-              </p>
-            )}
+            <p className="text-right text-[10.5px] leading-snug text-muted">
+              {payment === 'offline'
+                ? `Con tarjeta: ${formatPrice(cardTotal)} · ${MAX_INSTALLMENTS} cuotas fijas de ${formatPrice(cardTotal / MAX_INSTALLMENTS)}`
+                : `En efectivo o transferencia: ${formatPrice(cart.subtotal)} (20% OFF)`}
+            </p>
           </div>
 
           <button

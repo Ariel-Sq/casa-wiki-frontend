@@ -17,6 +17,7 @@ import {
 import { getOrder } from '@/lib/orders';
 import type { OrderStatus } from '@/lib/types';
 import { formatPrice } from '@/lib/utils';
+import { cardPrice } from '@/lib/pricing';
 import { whatsappUrl } from '@/lib/whatsapp';
 import { PrintButton } from '@/components/print-button';
 import { WhatsAppIcon } from '@/components/whatsapp-icon';
@@ -203,7 +204,7 @@ export default async function ConfirmationPage({
                     {formatPrice(item.price * item.quantity)}
                   </p>
                   <p className="text-[10px] text-muted">
-                    6 cuotas de {formatPrice((item.price * item.quantity) / 6)}
+                    Tarjeta: {formatPrice(cardPrice(item.price * item.quantity))}
                   </p>
                 </div>
               </li>

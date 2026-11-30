@@ -16,6 +16,7 @@ import { WhatsAppIcon } from './whatsapp-icon';
 import type { CatalogProduct } from '@/lib/products';
 import type { Category } from '@/lib/types';
 import { cn, formatPrice } from '@/lib/utils';
+import { cardPrice } from '@/lib/pricing';
 
 const PAGE_SIZE = 9;
 
@@ -378,11 +379,15 @@ export function CatalogClient({
                       </h2>
                     </Link>
                     <p className="mt-0.5 text-[11px] text-muted">{product.material}</p>
-                    <div className="mt-2 flex items-baseline gap-2">
+                    <div className="mt-2 flex flex-wrap items-baseline gap-2">
                       <p className="text-[15px] font-semibold">{formatPrice(product.price)}</p>
+                      <span className="rounded-full bg-olive-pale px-2 py-0.5 text-[8.5px] font-semibold text-olive-dark">
+                        20% OFF efectivo/transf.
+                      </span>
                     </div>
                     <p className="text-[10px] text-muted">
-                      6 cuotas sin interés de {formatPrice(product.price / 6)}
+                      Tarjeta {formatPrice(cardPrice(product.price))} · 6 cuotas fijas de{' '}
+                      {formatPrice(cardPrice(product.price) / 6)}
                     </p>
                     <button
                       type="button"
@@ -424,8 +429,10 @@ export function CatalogClient({
                     <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-3">
                       <div>
                         <p className="text-[16px] font-semibold">{formatPrice(product.price)}</p>
+                        <p className="text-[10.5px] text-muted">20% OFF efectivo/transf.</p>
                         <p className="text-[10.5px] text-muted">
-                          6 cuotas de {formatPrice(product.price / 6)}
+                          Tarjeta {formatPrice(cardPrice(product.price))} · 6 cuotas fijas de{' '}
+                          {formatPrice(cardPrice(product.price) / 6)}
                         </p>
                       </div>
                       <button
