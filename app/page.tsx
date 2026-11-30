@@ -3,14 +3,14 @@ import Link from 'next/link';
 import {
   ArrowRight,
   ArrowUpRight,
-  CalendarDays,
   ShieldCheck,
   Sparkles,
   TreePine,
 } from 'lucide-react';
 import { ProductCard } from '@/components/product-card';
 import { WhatsAppIcon } from '@/components/whatsapp-icon';
-import { getFeaturedProducts } from '@/lib/products';
+import { getCatalogProducts } from '@/lib/products';
+import { formatPrice } from '@/lib/utils';
 import { whatsappUrl } from '@/lib/whatsapp';
 
 export const dynamic = 'force-dynamic';
@@ -19,71 +19,78 @@ const SPACES = [
   {
     title: 'Mesas & Comedor',
     copy: 'El ritual de compartir',
-    image:
-      'https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=900&q=80',
     href: '/catalogo?categoria=mesas-de-comedor,mesas-ratonas&coleccion=Mesas',
-    count: 'Mesas de comedor',
+    slugs: ['mesas-de-comedor', 'mesas-ratonas'],
+    theme: 'bg-olive-pale text-olive-dark',
+    muted: 'text-olive-dark/65',
+    chip: 'bg-white/70 text-olive-dark',
   },
   {
     title: 'Dormitorio',
     copy: 'Refugio y descanso',
-    image:
-      'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80',
     href: '/catalogo?categoria=comodas,mesas-de-luz&coleccion=Dormitorio',
-    count: 'Cómodas y mesas de luz',
+    slugs: ['comodas', 'mesas-de-luz'],
+    theme: 'bg-olive-dark text-white',
+    muted: 'text-white/65',
+    chip: 'bg-white/15 text-white',
   },
   {
     title: 'Escritorios',
     copy: 'Un lugar para trabajar',
-    image:
-      'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=80',
     href: '/catalogo?categoria=escritorios&coleccion=Escritorios',
-    count: 'Escritorios',
+    slugs: ['escritorios'],
+    theme: 'bg-surface text-ink border border-line',
+    muted: 'text-muted',
+    chip: 'bg-olive-pale text-olive-dark',
   },
   {
     title: 'Almacenaje',
     copy: 'Orden y presencia',
-    image:
-      'https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=900&q=80',
     href: '/catalogo?categoria=racks,vajilleros&coleccion=Almacenaje',
-    count: 'Racks y vajilleros',
+    slugs: ['racks', 'vajilleros'],
+    theme: 'bg-olive-soft text-olive-dark',
+    muted: 'text-olive-dark/65',
+    chip: 'bg-white/70 text-olive-dark',
   },
 ];
 
 
 
 export default async function HomePage() {
-  const products = await getFeaturedProducts(8);
+  const products = await getCatalogProducts();
+  const featured = products.filter((product) => product.featured);
+  const gridProducts = (featured.length ? featured : products).slice(0, 8);
+  const heroProduct =
+    products.find((product) => product.slug.includes('mesa-comedor-carpintera')) ??
+    products.find((product) => product.categorySlug === 'mesas-de-comedor') ??
+    products[0];
+  const manifestoProduct =
+    products.find((product) => product.categorySlug === 'comodas') ??
+    products.find((product) => product.categorySlug === 'escritorios') ??
+    heroProduct;
 
   return (
     <>
       {/* Hero editorial */}
       <section className="pt-6">
         <div className="shell">
-          <div className="relative min-h-[620px] overflow-hidden rounded-2xl lg:min-h-[700px]">
-            <Image
-              src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=2200&q=85"
-              alt="Living luminoso con muebles artesanales de Casa Wiki"
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0a1c33]/90 via-[#0a1c33]/35 to-transparent" />
+          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-olive-pale via-white to-olive-soft/60 px-6 py-10 md:px-12 md:py-14">
+            <div className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-olive/15 blur-2xl" />
+            <div className="pointer-events-none absolute -bottom-32 left-1/3 size-72 rounded-full bg-white/70 blur-3xl" />
 
-            <div className="relative z-10 flex min-h-[620px] flex-col justify-end p-6 md:p-12 lg:min-h-[700px]">
-              <div className="max-w-2xl text-white">
-                <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] backdrop-blur-md">
-                  <span className="size-1.5 rounded-full bg-olive-soft" />
+            <div className="relative grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+              <div>
+                <span className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/60 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-olive-dark backdrop-blur">
+                  <span className="size-1.5 rounded-full bg-olive" />
                   Nueva colección · 2026
                 </span>
-                <h1 className="mt-5 font-display text-[42px] leading-[1.02] tracking-tight text-balance md:text-[58px]">
+                <h1 className="mt-5 max-w-xl font-display text-[40px] leading-[1.02] tracking-tight text-ink md:text-[56px]">
                   Diseño consciente para hogares con alma.
                 </h1>
-                <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/80 md:text-[16.5px]">
-                  Muebles artesanales de álamo macizo, fabricados en Argentina y
-                  terminados con laca poliuretánica. Piezas simples para acompañar el
-                  uso de todos los días.
+                <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted md:text-[16.5px]">
+                  Muebles de álamo macizo, fabricados en Argentina y terminados con
+                  laca poliuretánica. Piezas simples para acompañar el uso de todos
+                  los días.
                 </p>
                 <div className="mt-7 flex flex-wrap items-center gap-3">
                   <Link href="/catalogo" className="btn btn-primary px-7 py-3.5">
@@ -92,32 +99,64 @@ export default async function HomePage() {
                   </Link>
                   <a
                     href={whatsappUrl(
-                      'Hola Casa Wiki, quisiera agendar una visita al showroom.',
+                      'Hola Casa Wiki, quisiera consultar por una pieza del catálogo.',
                     )}
                     target="_blank"
                     rel="noreferrer"
-                    className="btn border border-white/25 bg-white/10 px-7 py-3.5 text-white backdrop-blur-md hover:bg-white/20"
+                    className="btn bg-whatsapp px-7 py-3.5 text-white hover:bg-whatsapp-dark"
                   >
-                    <CalendarDays className="size-4" />
-                    Agendar showroom
+                    <WhatsAppIcon className="size-4" />
+                    Consultar por WhatsApp
                   </a>
                 </div>
+                <p className="mt-4 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-olive-dark/60">
+                  Fabricación nacional · Entrega coordinada
+                </p>
               </div>
-            </div>
 
-            {products[0] && (
-              <div className="absolute right-8 top-8 hidden w-[240px] rounded-xl border border-white/20 bg-[#0a1c33]/45 p-4 text-right text-white backdrop-blur-md lg:block">
-                <p className="text-[9.5px] font-semibold uppercase tracking-[0.18em] text-olive-soft">
-                  Pieza central
-                </p>
-                <p className="mt-1 font-display text-[21px] italic leading-tight">
-                  {products[0].name}
-                </p>
-                <p className="mt-1 text-[11px] text-white/75">
-                  {products[0].material} · Fabricación nacional
-                </p>
-              </div>
-            )}
+              {heroProduct && (
+                <div className="relative mx-auto w-full max-w-[440px]">
+                  <div className="rounded-[2rem] border border-white bg-white p-5 shadow-lift">
+                    <div className="relative aspect-square overflow-hidden rounded-2xl bg-white">
+                      <Image
+                        src={heroProduct.image}
+                        alt={heroProduct.name}
+                        fill
+                        priority
+                        sizes="(max-width: 1024px) 90vw, 440px"
+                        className="object-contain"
+                      />
+                    </div>
+                    <div className="mt-4 flex items-end justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="text-[9.5px] font-semibold uppercase tracking-[0.16em] text-olive-dark/60">
+                          Pieza destacada
+                        </p>
+                        <p className="mt-1 font-display text-[22px] leading-tight">
+                          {heroProduct.name}
+                        </p>
+                        <p className="mt-0.5 text-[11px] text-muted">
+                          {heroProduct.material}
+                        </p>
+                      </div>
+                      <p className="shrink-0 text-[15px] font-semibold">
+                        {formatPrice(heroProduct.price)}
+                      </p>
+                    </div>
+                    <Link
+                      href={`/producto/${heroProduct.slug}`}
+                      className="mt-3 inline-flex items-center gap-1 text-[11.5px] font-semibold text-olive-dark underline underline-offset-4"
+                    >
+                      Ver pieza
+                      <ArrowUpRight className="size-3.5" />
+                    </Link>
+                  </div>
+                  <span className="absolute -bottom-3 left-6 rounded-full bg-olive-dark px-3.5 py-2 text-[9.5px] font-semibold uppercase tracking-[0.14em] text-white shadow-soft">
+                    Fabricación nacional
+                  </span>
+                </div>
+              )}
+            </div>
           </div>
 
           <div className="mt-4 grid gap-3 md:grid-cols-3">
@@ -177,31 +216,49 @@ export default async function HomePage() {
         </div>
 
         <div className="mt-7 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-          {SPACES.map((space) => (
-            <Link
-              key={space.title}
-              href={space.href}
-              className="group relative aspect-[3/4] overflow-hidden rounded-xl"
-            >
-              <Image
-                src={space.image}
-                alt={space.title}
-                fill
-                sizes="(max-width: 768px) 50vw, 25vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0a1c33]/85 via-[#0a1c33]/20 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-4 text-white md:p-5">
-                <span className="inline-block rounded-full bg-white/20 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] backdrop-blur">
-                  {space.count}
+          {SPACES.map((space) => {
+            const product = products.find((item) =>
+              space.slugs.includes(item.categorySlug),
+            );
+            const count = products.filter((item) =>
+              space.slugs.includes(item.categorySlug),
+            ).length;
+
+            return (
+              <Link
+                key={space.title}
+                href={space.href}
+                className={`group flex min-h-[320px] flex-col justify-between overflow-hidden rounded-xl p-5 transition-transform duration-300 hover:-translate-y-1 ${space.theme}`}
+              >
+                <div>
+                  <span className={`inline-block rounded-full px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] ${space.chip}`}>
+                    {count} {count === 1 ? 'pieza' : 'piezas'}
+                  </span>
+                  <h3 className="mt-3 font-display text-[22px] leading-tight md:text-[25px]">
+                    {space.title}
+                  </h3>
+                  <p className={`mt-1 text-[11px] ${space.muted}`}>{space.copy}</p>
+                </div>
+
+                {product && (
+                  <div className="relative mx-auto mt-5 aspect-square w-full max-w-[160px] overflow-hidden rounded-2xl bg-white p-2 ring-1 ring-black/5">
+                    <Image
+                      src={product.image}
+                      alt={product.name}
+                      fill
+                      sizes="(max-width: 768px) 40vw, 20vw"
+                      className="object-contain"
+                    />
+                  </div>
+                )}
+
+                <span className="mt-4 inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.12em]">
+                  Ver colección
+                  <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
-                <h3 className="mt-2 font-display text-[22px] leading-tight md:text-[25px]">
-                  {space.title}
-                </h3>
-                <p className="mt-0.5 text-[11px] text-white/70">{space.copy}</p>
-              </div>
-            </Link>
-          ))}
+              </Link>
+            );
+          })}
         </div>
       </section>
 
@@ -233,7 +290,7 @@ export default async function HomePage() {
           </div>
 
           <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4">
-            {products.map((product, index) => (
+            {gridProducts.map((product, index) => (
               <ProductCard key={product.id} product={product} priority={index < 2} />
             ))}
           </div>
@@ -250,20 +307,27 @@ export default async function HomePage() {
       {/* Manifiesto */}
       <section id="manifiesto" className="shell py-16 md:py-24">
         <div className="grid items-center gap-10 lg:grid-cols-2">
-          <div className="relative aspect-[5/4] overflow-hidden rounded-2xl">
-            <Image
-              src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=1400&q=80"
-              alt="Taller de carpintería trabajando la madera"
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
-            />
-            <div className="absolute bottom-4 left-4 max-w-[280px] rounded-xl bg-background/95 p-4 shadow-soft backdrop-blur">
+          <div className="relative flex min-h-[420px] flex-col justify-between overflow-hidden rounded-2xl bg-olive-dark p-6 text-white md:p-8">
+            <div className="pointer-events-none absolute -right-20 -top-20 size-64 rounded-full bg-white/10 blur-2xl" />
+            {manifestoProduct && (
+              <div className="relative mx-auto w-full max-w-[300px] rounded-2xl bg-white p-3">
+                <div className="relative aspect-square overflow-hidden rounded-xl">
+                  <Image
+                    src={manifestoProduct.image}
+                    alt={manifestoProduct.name}
+                    fill
+                    sizes="(max-width: 1024px) 80vw, 300px"
+                    className="object-contain"
+                  />
+                </div>
+              </div>
+            )}
+            <div className="relative mt-6 max-w-[360px]">
               <p className="font-display text-[19px] italic leading-snug">
                 “Trabajamos el álamo con criterio: simple, honesto y pensado para el
                 uso diario.”
               </p>
-              <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-olive-dark">
+              <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-olive-soft">
                 Manifiesto Casa Wiki
               </p>
             </div>
