@@ -63,7 +63,7 @@ export function SiteFooter() {
           </p>
           <NewsletterForm />
           <div className="mt-5 flex items-center gap-3 text-muted">
-            <a href="https://wa.me/5491145892000" aria-label="WhatsApp" className="text-whatsapp hover:text-whatsapp-dark">
+            <a href="https://wa.me/5491145892000" aria-label="WhatsApp" className="hover:text-olive-dark">
               <WhatsAppIcon className="size-4.5" />
             </a>
             <a href="https://instagram.com" aria-label="Instagram" className="hover:text-olive-dark">

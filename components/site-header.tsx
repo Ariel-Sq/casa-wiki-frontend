@@ -70,7 +70,7 @@ export function SiteHeader({
           <span className="hidden md:inline text-white/40">·</span>
           <span>6 cuotas sin interés con todos los bancos</span>
           <span className="hidden md:inline text-white/40">·</span>
-          <span className="hidden md:inline-flex items-center gap-1.5 text-whatsapp"><WhatsAppIcon className="size-3" /> Coordinación por WhatsApp</span>
+          <span className="hidden md:inline">Coordinación por WhatsApp</span>
         </div>
       </div>
 
