@@ -329,7 +329,7 @@ export function CatalogClient({
             <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3">
               {visible.map((product) => (
                 <article key={product.id} className="group">
-                  <div className="relative overflow-hidden rounded-xl bg-surface-mid">
+                  <div className="relative overflow-hidden rounded-xl bg-white">
                     <Link href={`/producto/${product.slug}`} className="relative block aspect-[4/5]">
                       {product.image && (
                         <Image
@@ -337,7 +337,7 @@ export function CatalogClient({
                           alt={product.name}
                           fill
                           sizes="(max-width: 768px) 50vw, 33vw"
-                          className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                          className="object-contain"
                         />
                       )}
                     </Link>
@@ -398,10 +398,10 @@ export function CatalogClient({
                 >
                   <Link
                     href={`/producto/${product.slug}`}
-                    className="relative size-[130px] shrink-0 overflow-hidden rounded-lg bg-surface-mid"
+                    className="relative size-[130px] shrink-0 overflow-hidden rounded-lg bg-white"
                   >
                     {product.image && (
-                      <Image src={product.image} alt={product.name} fill sizes="130px" className="object-cover" />
+                      <Image src={product.image} alt={product.name} fill sizes="130px" className="object-contain" />
                     )}
                   </Link>
                   <div className="flex flex-1 flex-col">

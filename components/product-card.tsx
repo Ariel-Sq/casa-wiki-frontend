@@ -26,7 +26,7 @@ export function ProductCard({
 
   return (
     <article className="group flex flex-col">
-      <div className="relative overflow-hidden rounded-xl bg-surface-mid">
+      <div className="relative overflow-hidden rounded-xl bg-white">
         <Link
           href={`/producto/${product.slug}`}
           className="relative block aspect-[4/5] w-full"
@@ -38,7 +38,7 @@ export function ProductCard({
               fill
               priority={priority}
               sizes="(max-width: 768px) 50vw, 25vw"
-              className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+              className="object-contain"
             />
           ) : (
             <div className="grid h-full place-items-center text-[12px] text-muted">

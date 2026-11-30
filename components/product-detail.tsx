@@ -84,7 +84,7 @@ export function ProductDetail({ product }: { product: ProductView }) {
 
       <div className="mt-6 grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
         <div>
-          <div className="relative aspect-[5/4] overflow-hidden rounded-2xl bg-surface-mid">
+          <div className="relative aspect-[5/4] overflow-hidden rounded-2xl bg-white">
             {images[activeImage] ? (
               <Image
                 src={images[activeImage]}
@@ -92,7 +92,7 @@ export function ProductDetail({ product }: { product: ProductView }) {
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 55vw"
-                className="object-cover"
+                className="object-contain"
               />
             ) : (
               <div className="grid h-full place-items-center text-sm text-muted">Sin imagen</div>
@@ -112,12 +112,12 @@ export function ProductDetail({ product }: { product: ProductView }) {
                   type="button"
                   onClick={() => setActiveImage(index)}
                   className={cn(
-                    'relative aspect-square overflow-hidden rounded-lg border-2 bg-surface-mid transition-colors',
+                    'relative aspect-square overflow-hidden rounded-lg border-2 bg-white transition-colors',
                     activeImage === index ? 'border-olive' : 'border-transparent',
                   )}
                   aria-label={`Ver imagen ${index + 1}`}
                 >
-                  <Image src={image} alt="" fill sizes="120px" className="object-cover" />
+                  <Image src={image} alt="" fill sizes="120px" className="object-contain" />
                 </button>
               ))}
             </div>
