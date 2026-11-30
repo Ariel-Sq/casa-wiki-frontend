@@ -138,9 +138,6 @@ export default async function ConfirmationPage({
             </p>
             <h2 className="mt-1 font-display text-[26px]">Hoja de ruta de tu compra</h2>
           </div>
-          <p className="text-[11px] text-muted">
-            Tiempo estimado de entrega: 4 a 7 días hábiles
-          </p>
         </div>
 
         <div className="mt-6 grid gap-3 md:grid-cols-4">

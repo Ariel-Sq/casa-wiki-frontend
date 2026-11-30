@@ -42,7 +42,7 @@ export async function createCheckoutAction(
       if (data?.error === 'INSUFFICIENT_STOCK') {
         return {
           error:
-            'No hay stock suficiente de alguna pieza del carrito. Ajustá las cantidades e intentá de nuevo.',
+            'No pudimos confirmar esa cantidad. Ajustá las unidades e intentá de nuevo.',
         };
       }
       return {

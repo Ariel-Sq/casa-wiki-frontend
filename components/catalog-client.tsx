@@ -36,7 +36,6 @@ export function CatalogClient({
   const [collectionLabel, setCollectionLabel] = useState(initialCollectionLabel);
   const [query, setQuery] = useState(initialQuery);
   const [maxPrice, setMaxPrice] = useState<number | null>(null);
-  const [onlyStock, setOnlyStock] = useState(false);
   const [sort, setSort] = useState('recomendados');
   const [view, setView] = useState<'grid' | 'list'>('grid');
   const [page, setPage] = useState(1);
@@ -54,7 +53,6 @@ export function CatalogClient({
     const term = query.trim().toLowerCase();
     const list = products.filter((product) => {
       if (selectedCategories.length && !selectedCategories.includes(product.categorySlug)) return false;
-      if (onlyStock && product.stock <= 0) return false;
       if (maxPrice !== null && product.price > maxPrice) return false;
       if (term) {
         const haystack = `${product.name} ${product.material} ${product.category}`.toLowerCase();
@@ -73,7 +71,7 @@ export function CatalogClient({
       default:
         return list.sort((a, b) => Number(b.featured) - Number(a.featured));
     }
-  }, [products, selectedCategories, onlyStock, maxPrice, query, sort]);
+  }, [products, selectedCategories, maxPrice, query, sort]);
 
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const currentPage = Math.min(page, pages);
@@ -87,7 +85,7 @@ export function CatalogClient({
   );
   const activeCategory = activeCategories.length === 1 ? activeCategories[0] : null;
   const hasFilters =
-    selectedCategories.length > 0 || Boolean(query) || onlyStock || maxPrice !== null;
+    selectedCategories.length > 0 || Boolean(query) || maxPrice !== null;
 
   function toggleCategory(slug: string) {
     setCollectionLabel('');
@@ -103,7 +101,6 @@ export function CatalogClient({
     setSelectedCategories([]);
     setCollectionLabel('');
     setQuery('');
-    setOnlyStock(false);
     setMaxPrice(null);
     setPage(1);
   }
@@ -192,24 +189,6 @@ export function CatalogClient({
         </div>
       </div>
 
-      <div>
-        <p className="mb-2.5 text-[10.5px] font-semibold uppercase tracking-[0.13em] text-muted">
-          Disponibilidad
-        </p>
-        <label className="flex cursor-pointer items-center gap-2 text-[13px]">
-          <input
-            type="checkbox"
-            checked={onlyStock}
-            onChange={(event) => {
-              setOnlyStock(event.target.checked);
-              setPage(1);
-            }}
-            className="accent-olive-dark"
-          />
-          Entrega inmediata (en stock)
-        </label>
-      </div>
-
       <div className="rounded-xl bg-olive-pale p-4">
         <p className="text-[12px] font-semibold text-olive-dark">¿Dudas con las medidas?</p>
         <p className="mt-1 text-[11px] leading-snug text-olive-dark/80">
@@ -254,7 +233,7 @@ export function CatalogClient({
         <div className="mt-3 flex flex-col justify-between gap-3 md:flex-row md:items-end">
           <p className="max-w-2xl text-[13.5px] leading-relaxed text-muted">
             Muebles de álamo macizo con fabricación nacional y terminación en laca
-            poliuretánica. Medidas claras, stock disponible y entrega coordinada.
+            poliuretánica. Medidas claras y entrega coordinada.
           </p>
           <div className="flex items-center gap-4 text-[11px] text-muted">
             <span className="inline-flex items-center gap-1.5">

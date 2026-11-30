@@ -241,12 +241,6 @@ export function ProductDetail({ product }: { product: ProductView }) {
             </button>
           </div>
 
-          <p className="mt-2 text-[11px] text-muted">
-            {variation && variation.stock > 0
-              ? `${variation.stock} unidades disponibles · Entrega en 4 a 7 días hábiles`
-              : 'Consultá disponibilidad y tiempos de producción'}
-          </p>
-
           <a
             href={productInquiryUrl(product.name, variation?.price, variation?.attributes?.material)}
             target="_blank"

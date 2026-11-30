@@ -389,7 +389,7 @@ export function CheckoutClient({ defaultEmail }: { defaultEmail: string }) {
         </div>
 
         <p className="mt-3 px-2 text-center text-[10px] leading-relaxed text-muted">
-          Al confirmar, reservamos el stock de tu pieza. Si elegiste transferencia, el
+          Al confirmar, comenzamos a preparar tu pieza. Si elegiste transferencia, el
           pedido queda pendiente hasta acreditar el pago.
         </p>
       </aside>
