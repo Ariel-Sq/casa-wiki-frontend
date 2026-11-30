@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 const BENEFITS = [
   {
     icon: WhatsAppIcon,
-    iconClass: 'bg-whatsapp/15 text-whatsapp',
+    iconClass: 'bg-white/12 text-olive-soft',
     title: 'Coordinación por WhatsApp',
     copy: 'Confirmación de entregas, horarios y armado con nosotros.',
   },
