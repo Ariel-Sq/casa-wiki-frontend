@@ -2,6 +2,7 @@
 
 ## Recordatorios
 
+- [ ] **Sincronizar las descripciones nuevas con Neon al avanzar.** La base local `casawiki_db` ya tiene las descripciones actualizadas de los **37 productos de álamo** (13 mesas + 24 muebles): sin emojis, con los párrafos de IMPORTANTE/color y entrega en **20 días**. Falta replicarlo en Neon `casawiki-db` con backup previo.
 - [ ] **Cambiar el mail owner del proyecto.** Hoy `OWNER_EMAIL` apunta a `legasmuebles@gmail.com` (cuenta heredada de Legas). Cuando avancemos, definir la cuenta definitiva de Casa Wiki, actualizar `OWNER_EMAIL` en el backend (Vercel `casa-wiki-backend` + `.env` local) y ajustar el usuario owner en `casawiki_db` / Neon `casawiki-db`.
 - [ ] Agregar los redirect URIs de Google para `casawiki.vercel.app` y `casa-wiki-admin.vercel.app`.
 - [ ] Crear un cliente OAuth propio de Casa Wiki (hoy comparte el de Legas).
