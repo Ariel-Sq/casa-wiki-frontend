@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { SITE_INDEXABLE } from '@/lib/env';
+import { gmailComposeUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Política de privacidad',
@@ -123,7 +124,12 @@ export default function PrivacidadPage() {
           <p className="text-[13px] font-semibold">Consultas sobre tus datos</p>
           <p className="mt-1 text-[12.5px] leading-relaxed text-muted">
             Escribinos a{' '}
-            <a href="mailto:casawiki.tienda@gmail.com" className="underline hover:text-olive-dark">
+            <a
+              href={gmailComposeUrl('Consulta sobre mis datos personales')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-olive-dark"
+            >
               casawiki.tienda@gmail.com
             </a>{' '}
             o por{' '}

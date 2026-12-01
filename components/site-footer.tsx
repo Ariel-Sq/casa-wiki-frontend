@@ -5,8 +5,8 @@ import { WhatsAppIcon } from './whatsapp-icon';
 import { TikTokIcon } from './tiktok-icon';
 import { NewsletterForm } from './newsletter-form';
 import {
-  CONTACT_EMAIL,
   FACEBOOK_URL,
+  GMAIL_COMPOSE_URL,
   INSTAGRAM_URL,
   TIKTOK_URL,
 } from '@/lib/site';
@@ -55,6 +55,7 @@ export function SiteFooter() {
           <ul className="mt-4 space-y-2.5 text-[13px] text-muted">
             <li><Link href="/#manifiesto" className="hover:text-olive-dark">Nosotros</Link></li>
             <li><Link href="/cuenta" className="hover:text-olive-dark">Mis pedidos</Link></li>
+            <li><Link href="/arrepentimiento" className="hover:text-olive-dark">Botón de arrepentimiento</Link></li>
             <li><a href="https://wa.me/5491145892000" className="hover:text-olive-dark">Envíos y entregas</a></li>
             <li><a href="https://wa.me/5491145892000" className="hover:text-olive-dark">Cambios y devoluciones</a></li>
             <li><a href="https://wa.me/5491145892000" className="hover:text-olive-dark">Asesoramiento de medidas</a></li>
@@ -101,7 +102,9 @@ export function SiteFooter() {
               <TikTokIcon className="size-4.5" />
             </a>
             <a
-              href={`mailto:${CONTACT_EMAIL}`}
+              href={GMAIL_COMPOSE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label="Escribinos por correo"
               className="hover:text-olive-dark"
             >
@@ -115,9 +118,17 @@ export function SiteFooter() {
         <div className="shell flex flex-col items-center justify-between gap-3 py-5 text-[10.5px] text-muted md:flex-row">
           <p>
             © 2026 Casa Wiki Muebles &amp; Diseño. Todos los derechos reservados.{' '}
-            <a href="/privacidad" className="underline hover:text-olive-dark">
+            <Link href="/terminos" className="underline hover:text-olive-dark">
+              Términos y condiciones
+            </Link>{' '}
+            ·{' '}
+            <Link href="/privacidad" className="underline hover:text-olive-dark">
               Política de privacidad
-            </a>
+            </Link>{' '}
+            ·{' '}
+            <Link href="/arrepentimiento" className="underline hover:text-olive-dark">
+              Botón de arrepentimiento
+            </Link>
           </p>
           <div className="flex items-center gap-5">
             <span className="inline-flex items-center gap-1.5">

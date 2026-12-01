@@ -1,0 +1,129 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { LegalPage } from '@/components/legal-page';
+import { SITE_INDEXABLE } from '@/lib/env';
+import { CONTACT_EMAIL, gmailComposeUrl } from '@/lib/site';
+
+export const metadata: Metadata = {
+  title: 'Términos y condiciones',
+  description:
+    'Condiciones de compra de Casa Wiki: precios, medios de pago, plazos de entrega, garantía y cambios.',
+  alternates: { canonical: '/terminos' },
+  robots: SITE_INDEXABLE
+    ? { index: true, follow: true }
+    : { index: false, follow: false },
+};
+
+const SECTIONS = [
+  {
+    title: '1. Vendedor',
+    body: [
+      'Este sitio es operado por Casa Wiki Muebles & Diseño, con domicilio en la provincia de Buenos Aires, República Argentina, y correo de contacto casawiki.tienda@gmail.com.',
+      'Los datos fiscales del vendedor se informan en la confirmación de cada compra y en el comprobante que se emite al acreditarse el pago.',
+    ],
+  },
+  {
+    title: '2. Objeto',
+    body: [
+      'Estos términos regulan la compra de muebles y piezas de mobiliario ofrecidas en este sitio. Al completar una compra, la persona compradora acepta las condiciones vigentes publicadas en esta página.',
+    ],
+  },
+  {
+    title: '3. Productos y disponibilidad',
+    body: [
+      'Las piezas son de fabricación artesanal en álamo macizo. Por tratarse de madera natural, el tono, la veta y el dibujo pueden presentar variaciones respecto de las fotografías, y pueden aparecer pequeñas marcas, nudos o agrietamientos propios del material y de su comportamiento frente a cambios de temperatura y humedad. Estas características no se consideran defectos.',
+      'Las medidas y especificaciones publicadas son aproximadas y pueden variar levemente por el proceso artesanal.',
+    ],
+  },
+  {
+    title: '4. Precios y medios de pago',
+    body: [
+      'Los precios se expresan en pesos argentinos. El precio publicado corresponde al pago en efectivo o por transferencia bancaria.',
+      'El pago con tarjeta de crédito o débito a través de MercadoPago tiene un recargo del 25% sobre el precio en efectivo, y puede abonarse en hasta 6 cuotas fijas.',
+      'Los precios pueden actualizarse sin aviso previo. El precio aplicable es el que figura al momento de confirmar la compra.',
+      'La compra se considera perfeccionada cuando se acredita el pago total o la seña acordada, según corresponda.',
+    ],
+  },
+  {
+    title: '5. Entrega',
+    body: [
+      'El plazo estimado de entrega es de 20 días desde la acreditación del pago, por tratarse de piezas de fabricación nacional.',
+      'La entrega se coordina por WhatsApp. Está disponible el retiro en nuestro depósito o el envío a domicilio, según la zona, con el costo informado antes de confirmar la compra.',
+      'Quien recibe debe revisar la pieza en el momento de la entrega y dejar constancia de cualquier daño visible en el remito o en el plazo de 48 horas.',
+    ],
+  },
+  {
+    title: '6. Cambios, devoluciones y arrepentimiento',
+    body: [
+      'Las piezas pueden cambiarse o devolverse dentro de los diez (10) días corridos de recibidas, sin necesidad de justificar el motivo, siempre que estén sin uso y en su embalaje original.',
+      'Para ejercer ese derecho está disponible el botón de arrepentimiento en este sitio, además del correo y el WhatsApp de contacto.',
+      'Las piezas fabricadas con medidas o terminaciones especiales, a pedido de la persona compradora, quedan excluidas del derecho de revocación por haber sido confeccionadas según sus especificaciones.',
+      'Los costos de traslado de una devolución por arrepentimiento están a cargo del vendedor dentro del área de cobertura habitual.',
+    ],
+  },
+  {
+    title: '7. Garantía',
+    body: [
+      'Todas las piezas tienen una garantía de 6 meses por defectos de fabricación, contados desde la entrega.',
+      'La garantía no cubre daños por uso inadecuado, golpes, humedad excesiva, exposición directa al sol, limpieza con productos abrasivos ni desgaste normal de la terminación.',
+      'Ante un reclamo de garantía, se coordina la revisión de la pieza y, si corresponde, su reparación o reemplazo.',
+    ],
+  },
+  {
+    title: '8. Responsabilidad',
+    body: [
+      'Casa Wiki responde por el cumplimiento de las obligaciones asumidas en estas condiciones y por la calidad de las piezas entregadas, conforme a la normativa de defensa del consumidor.',
+      'No responde por demoras atribuibles a terceros, casos fortuitos o de fuerza mayor, ni por el uso de los muebles fuera de las condiciones razonables de uso doméstico.',
+    ],
+  },
+  {
+    title: '9. Propiedad intelectual',
+    body: [
+      'Los diseños, textos, fotografías y el nombre Casa Wiki son de titularidad propia o se utilizan con autorización. No pueden reproducirse sin consentimiento previo por escrito.',
+    ],
+  },
+  {
+    title: '10. Modificaciones',
+    body: [
+      'Estas condiciones pueden actualizarse para reflejar cambios en el sitio o en la normativa. La versión vigente es la publicada en esta página, con su fecha de última actualización.',
+    ],
+  },
+  {
+    title: '11. Ley aplicable y jurisdicción',
+    body: [
+      'Estas condiciones se rigen por la legislación argentina, en particular por la Ley 24.240 de Defensa del Consumidor y el Código Civil y Comercial de la Nación.',
+      'La persona compradora puede presentar reclamos ante los organismos de defensa del consumidor de su jurisdicción o ante los tribunales de su domicilio.',
+    ],
+  },
+];
+
+export default function TerminosPage() {
+  return (
+    <LegalPage
+      eyebrow="Información legal"
+      title="Términos y condiciones"
+      updated="1 de diciembre de 2026"
+      sections={SECTIONS}
+    >
+      <div className="mt-12 rounded-xl border border-line bg-surface-mid px-5 py-4">
+        <p className="text-[13px] font-semibold">Consultas sobre tu compra</p>
+        <p className="mt-1 text-[12.5px] leading-relaxed text-muted">
+          Escribinos a{' '}
+          <a
+            href={gmailComposeUrl('Consulta sobre términos y condiciones')}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:text-olive-dark"
+          >
+            {CONTACT_EMAIL}
+          </a>{' '}
+          o por{' '}
+          <Link href="/arrepentimiento" className="underline hover:text-olive-dark">
+            el botón de arrepentimiento
+          </Link>
+          .
+        </p>
+      </div>
+    </LegalPage>
+  );
+}
