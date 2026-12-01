@@ -12,7 +12,7 @@ const SECTIONS = [
   {
     title: '1. Responsable del tratamiento',
     body: [
-      'Los datos personales que se recopilan en este sitio son tratados por Casa Wiki Muebles & Diseño, con domicilio en Buenos Aires, Argentina, y correo de contacto hola@casawiki.com.',
+      'Los datos personales que se recopilan en este sitio son tratados por Casa Wiki Muebles & Diseño, con domicilio en Buenos Aires, Argentina, y correo de contacto casawiki.tienda@gmail.com.',
     ],
   },
   {
@@ -62,7 +62,7 @@ const SECTIONS = [
     title: '8. Tus derechos',
     body: [
       'De acuerdo con la Ley 25.326 de Protección de los Datos Personales, podés solicitar en cualquier momento el acceso, la rectificación, la actualización o la supresión de tus datos personales.',
-      'Para ejercer estos derechos escribinos a hola@casawiki.com indicando tu nombre y el correo asociado a tu cuenta. Respondemos dentro de los plazos previstos por la normativa vigente.',
+      'Para ejercer estos derechos escribinos a casawiki.tienda@gmail.com indicando tu nombre y el correo asociado a tu cuenta. Respondemos dentro de los plazos previstos por la normativa vigente.',
       'La Agencia de Acceso a la Información Pública, en su carácter de órgano de control de la Ley 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos.',
     ],
   },
@@ -120,8 +120,8 @@ export default function PrivacidadPage() {
           <p className="text-[13px] font-semibold">Consultas sobre tus datos</p>
           <p className="mt-1 text-[12.5px] leading-relaxed text-muted">
             Escribinos a{' '}
-            <a href="mailto:hola@casawiki.com" className="underline hover:text-olive-dark">
-              hola@casawiki.com
+            <a href="mailto:casawiki.tienda@gmail.com" className="underline hover:text-olive-dark">
+              casawiki.tienda@gmail.com
             </a>{' '}
             o por{' '}
             <a

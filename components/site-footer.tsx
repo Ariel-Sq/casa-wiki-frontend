@@ -76,7 +76,11 @@ export function SiteFooter() {
             >
               <Instagram className="size-4.5" />
             </a>
-            <a href="mailto:hola@casawiki.com" aria-label="Email" className="hover:text-olive-dark">
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              aria-label="Escribinos por correo"
+              className="hover:text-olive-dark"
+            >
               <Mail className="size-4.5" />
             </a>
           </div>
