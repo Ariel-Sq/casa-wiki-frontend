@@ -10,12 +10,14 @@ import { SiteFooter } from '@/components/site-footer';
 import { CartDrawer } from '@/components/cart-drawer';
 import { WhatsAppFab } from '@/components/whatsapp-fab';
 import { JsonLd } from '@/components/json-ld';
-import { SITE_URL, WHATSAPP_PHONE } from '@/lib/env';
+import { SITE_INDEXABLE, SITE_URL, WHATSAPP_PHONE } from '@/lib/env';
 import {
   CONTACT_EMAIL,
+  FACEBOOK_URL,
   INSTAGRAM_URL,
   SITE_DESCRIPTION,
   SITE_NAME,
+  TIKTOK_URL,
 } from '@/lib/site';
 import './globals.css';
 
@@ -39,6 +41,9 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
+  robots: SITE_INDEXABLE
+    ? { index: true, follow: true }
+    : { index: false, follow: false },
   keywords: [
     'muebles artesanales',
     'mobiliario de autor',
@@ -79,7 +84,20 @@ function organizationSchema() {
         image: `${base}/casa-wiki-logo-oficial.png`,
         description: SITE_DESCRIPTION,
         email: CONTACT_EMAIL,
-        sameAs: [INSTAGRAM_URL, `https://wa.me/${WHATSAPP_PHONE}`],
+        sameAs: [
+          INSTAGRAM_URL,
+          FACEBOOK_URL,
+          TIKTOK_URL,
+          `https://wa.me/${WHATSAPP_PHONE}`,
+        ],
+        contactPoint: {
+          '@type': 'ContactPoint',
+          contactType: 'customer service',
+          email: CONTACT_EMAIL,
+          telephone: `+${WHATSAPP_PHONE}`,
+          areaServed: 'AR',
+          availableLanguage: ['es'],
+        },
         address: {
           '@type': 'PostalAddress',
           addressCountry: 'AR',

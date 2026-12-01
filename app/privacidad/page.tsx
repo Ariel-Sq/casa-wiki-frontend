@@ -1,11 +1,14 @@
 import type { Metadata } from 'next';
+import { SITE_INDEXABLE } from '@/lib/env';
 
 export const metadata: Metadata = {
   title: 'Política de privacidad',
   description:
     'Cómo Casa Wiki recopila, usa y protege los datos personales de quienes visitan la tienda y realizan compras.',
   alternates: { canonical: '/privacidad' },
-  robots: { index: true, follow: true },
+  robots: SITE_INDEXABLE
+    ? { index: true, follow: true }
+    : { index: false, follow: false },
 };
 
 const SECTIONS = [

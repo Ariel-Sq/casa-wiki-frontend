@@ -10,3 +10,9 @@ export const NEXTAUTH_SECRET = process.env.NEXTAUTH_SECRET;
 
 export const WHATSAPP_PHONE =
   process.env.NEXT_PUBLIC_WHATSAPP_PHONE ?? '5491145892000';
+
+/**
+ * Search engines only index the site once this is explicitly enabled.
+ * Set SITE_INDEXABLE=true in Vercel when the store goes live for real.
+ */
+export const SITE_INDEXABLE = process.env.SITE_INDEXABLE === 'true';

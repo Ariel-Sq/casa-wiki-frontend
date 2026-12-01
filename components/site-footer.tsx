@@ -1,9 +1,15 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Instagram, Mail, ShieldCheck, Hammer } from 'lucide-react';
+import { Instagram, Mail, ShieldCheck, Hammer, Facebook } from 'lucide-react';
 import { WhatsAppIcon } from './whatsapp-icon';
+import { TikTokIcon } from './tiktok-icon';
 import { NewsletterForm } from './newsletter-form';
-import { CONTACT_EMAIL, INSTAGRAM_URL } from '@/lib/site';
+import {
+  CONTACT_EMAIL,
+  FACEBOOK_URL,
+  INSTAGRAM_URL,
+  TIKTOK_URL,
+} from '@/lib/site';
 
 export function SiteFooter() {
   return (
@@ -75,6 +81,24 @@ export function SiteFooter() {
               className="hover:text-olive-dark"
             >
               <Instagram className="size-4.5" />
+            </a>
+            <a
+              href={FACEBOOK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook de Casa Wiki"
+              className="hover:text-olive-dark"
+            >
+              <Facebook className="size-4.5" />
+            </a>
+            <a
+              href={TIKTOK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="TikTok de Casa Wiki"
+              className="hover:text-olive-dark"
+            >
+              <TikTokIcon className="size-4.5" />
             </a>
             <a
               href={`mailto:${CONTACT_EMAIL}`}
