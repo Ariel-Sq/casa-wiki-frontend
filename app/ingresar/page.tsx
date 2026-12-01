@@ -20,6 +20,8 @@ export const metadata: Metadata = {
   title: 'Ingresar',
   description:
     'Accedé a tu cuenta Casa Wiki para seguir tus pedidos y coordinar entregas y armado por WhatsApp.',
+  alternates: { canonical: '/ingresar' },
+  robots: { index: false, follow: true },
 };
 
 const BENEFITS = [

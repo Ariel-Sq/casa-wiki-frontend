@@ -26,6 +26,7 @@ export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Pedido confirmado',
+  robots: { index: false, follow: false },
 };
 
 const STEPS = [

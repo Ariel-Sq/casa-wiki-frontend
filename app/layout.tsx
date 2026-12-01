@@ -9,7 +9,14 @@ import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { CartDrawer } from '@/components/cart-drawer';
 import { WhatsAppFab } from '@/components/whatsapp-fab';
-import { SITE_URL } from '@/lib/env';
+import { JsonLd } from '@/components/json-ld';
+import { SITE_URL, WHATSAPP_PHONE } from '@/lib/env';
+import {
+  CONTACT_EMAIL,
+  INSTAGRAM_URL,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+} from '@/lib/site';
 import './globals.css';
 
 const playfair = Playfair_Display({
@@ -27,27 +34,77 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Casa Wiki — Mobiliario artesanal de autor',
+    default: 'Casa Wiki — Muebles de álamo macizo artesanales',
     template: '%s · Casa Wiki',
   },
-  description:
-    'Muebles de álamo macizo con fabricación nacional y terminaciones en laca poliuretánica. Piezas simples para todos los días, coordinadas por WhatsApp.',
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
   keywords: [
     'muebles artesanales',
     'mobiliario de autor',
     'muebles de madera',
+    'muebles de álamo',
     'casa wiki',
     'decoración',
   ],
   openGraph: {
     type: 'website',
     locale: 'es_AR',
-    siteName: 'Casa Wiki',
-    title: 'Casa Wiki — Mobiliario artesanal de autor',
+    siteName: SITE_NAME,
+    title: 'Casa Wiki — Muebles de álamo macizo artesanales',
+    description:
+      'Diseño consciente para hogares con alma. Muebles de álamo macizo, fabricación nacional y terminación en laca poliuretánica.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Casa Wiki — Muebles de álamo macizo artesanales',
     description:
       'Diseño consciente para hogares con alma. Muebles de álamo macizo, fabricación nacional y terminación en laca poliuretánica.',
   },
 };
+
+function organizationSchema() {
+  const base = SITE_URL.replace(/\/$/, '');
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${base}/#organization`,
+        name: SITE_NAME,
+        alternateName: 'Casa Wiki',
+        url: base,
+        logo: `${base}/casa-wiki-logo-oficial.png`,
+        image: `${base}/casa-wiki-logo-oficial.png`,
+        description: SITE_DESCRIPTION,
+        email: CONTACT_EMAIL,
+        sameAs: [INSTAGRAM_URL, `https://wa.me/${WHATSAPP_PHONE}`],
+        address: {
+          '@type': 'PostalAddress',
+          addressCountry: 'AR',
+          addressRegion: 'Buenos Aires',
+        },
+        areaServed: 'AR',
+        knowsAbout: [
+          'muebles de álamo',
+          'mobiliario artesanal',
+          'fabricación nacional',
+        ],
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${base}/#website`,
+        url: base,
+        name: SITE_NAME,
+        alternateName: 'Casa Wiki',
+        description: SITE_DESCRIPTION,
+        inLanguage: 'es-AR',
+        publisher: { '@id': `${base}/#organization` },
+      },
+    ],
+  };
+}
 
 export default async function RootLayout({
   children,
@@ -59,6 +116,7 @@ export default async function RootLayout({
   return (
     <html lang="es" className={`${playfair.variable} ${jakarta.variable}`}>
       <body>
+        <JsonLd data={organizationSchema()} />
         <CartProvider initialCart={cart}>
           <SiteHeader
             user={

@@ -3,8 +3,11 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ProductDetail, type ProductView } from '@/components/product-detail';
 import { ProductCard } from '@/components/product-card';
+import { JsonLd } from '@/components/json-ld';
 import { backendImageUrl } from '@/lib/backend';
+import { SITE_URL } from '@/lib/env';
 import { getCatalogProducts, getTemplate } from '@/lib/products';
+import { SITE_NAME } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,11 +19,25 @@ export async function generateMetadata({
   const { slug } = await params;
   const template = await getTemplate(slug);
   if (!template) return { title: 'Pieza no encontrada' };
+
+  const description =
+    template.description ??
+    `${template.name} — mueble de álamo macizo de Casa Wiki, fabricación nacional.`;
+  const firstImage = (template.variations ?? [])
+    .flatMap((variation) => variation.images ?? [])
+    .map((image) => backendImageUrl(image))
+    .find(Boolean);
+
   return {
     title: template.name,
-    description:
-      template.description ??
-      `${template.name} — mueble de álamo macizo de Casa Wiki, fabricación nacional.`,
+    description,
+    alternates: { canonical: `/producto/${template.slug}` },
+    openGraph: {
+      type: 'website',
+      title: template.name,
+      description,
+      images: firstImage ? [firstImage] : undefined,
+    },
   };
 }
 
@@ -73,8 +90,40 @@ export default async function ProductPage({
     )
     .slice(0, 4);
 
+  const base = SITE_URL.replace(/\/$/, '');
+  const prices = variations.map((variation) => variation.price);
+  const schemaImages = variations
+    .flatMap((variation) => variation.images)
+    .filter((image, index, all) => all.indexOf(image) === index)
+    .slice(0, 6);
+
+  const productSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: template.name,
+    description:
+      template.description ??
+      `${template.name} — mueble de álamo macizo, fabricación nacional.`,
+    image: schemaImages,
+    sku: variations[0]?.id,
+    category: category?.name,
+    material: template.variations?.[0]?.attributes?.material,
+    brand: { '@type': 'Brand', name: SITE_NAME },
+    offers: {
+      '@type': 'AggregateOffer',
+      url: `${base}/producto/${template.slug}`,
+      priceCurrency: 'ARS',
+      lowPrice: Math.min(...prices),
+      highPrice: Math.max(...prices),
+      offerCount: variations.length,
+      availability: 'https://schema.org/InStock',
+      seller: { '@type': 'Organization', name: SITE_NAME, url: base },
+    },
+  };
+
   return (
     <>
+      <JsonLd data={productSchema} />
       <ProductDetail product={product} />
 
       {related.length > 0 && (

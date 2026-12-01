@@ -10,6 +10,7 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: 'Checkout',
   description: 'Coordiná la compra de tus piezas Casa Wiki por WhatsApp o MercadoPago.',
+  robots: { index: false, follow: false },
 };
 
 export default async function CheckoutPage() {

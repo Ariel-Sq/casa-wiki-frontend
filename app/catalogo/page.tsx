@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: 'Catálogo de muebles',
   description:
     'Explorá la colección de muebles de álamo macizo de Casa Wiki: fabricación nacional, terminación en laca poliuretánica y entrega coordinada.',
+  alternates: { canonical: '/catalogo' },
 };
 
 export default async function CatalogoPage({

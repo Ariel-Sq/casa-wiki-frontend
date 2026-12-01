@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Instagram, Mail, ShieldCheck, Hammer } from 'lucide-react';
 import { WhatsAppIcon } from './whatsapp-icon';
 import { NewsletterForm } from './newsletter-form';
+import { CONTACT_EMAIL, INSTAGRAM_URL } from '@/lib/site';
 
 export function SiteFooter() {
   return (
@@ -66,7 +67,13 @@ export function SiteFooter() {
             <a href="https://wa.me/5491145892000" aria-label="WhatsApp" className="hover:text-olive-dark">
               <WhatsAppIcon className="size-4.5" />
             </a>
-            <a href="https://instagram.com" aria-label="Instagram" className="hover:text-olive-dark">
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram de Casa Wiki"
+              className="hover:text-olive-dark"
+            >
               <Instagram className="size-4.5" />
             </a>
             <a href="mailto:hola@casawiki.com" aria-label="Email" className="hover:text-olive-dark">

@@ -9,12 +9,17 @@ import {
 } from 'lucide-react';
 import { ProductCard } from '@/components/product-card';
 import { WhatsAppIcon } from '@/components/whatsapp-icon';
+import type { Metadata } from 'next';
 import { getCatalogProducts } from '@/lib/products';
 import { formatPrice } from '@/lib/utils';
 import { cardPrice } from '@/lib/pricing';
 import { whatsappUrl } from '@/lib/whatsapp';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+};
 
 const SPACES = [
   {
