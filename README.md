@@ -28,7 +28,7 @@ Repositorios: `Ariel-Sq/casa-wiki-frontend`, `Ariel-Sq/casa-wiki-backend`, `Arie
 
 ```bash
 source ~/.nvm/nvm.sh && nvm use 22
-cd ~/projects/casa-wiki-frontend
+cd ~/projects/casa-wiki-tienda/casa-wiki-frontend
 pnpm install
 cp .env.example .env.local   # completar credenciales
 pnpm dev
