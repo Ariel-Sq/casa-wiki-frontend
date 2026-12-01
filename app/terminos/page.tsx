@@ -53,16 +53,24 @@ const SECTIONS = [
     ],
   },
   {
-    title: '6. Cambios, devoluciones y arrepentimiento',
+    title: '6. Piezas a pedido',
     body: [
-      'Las piezas pueden cambiarse o devolverse dentro de los diez (10) días corridos de recibidas, sin necesidad de justificar el motivo, siempre que estén sin uso y en su embalaje original.',
-      'Para ejercer ese derecho está disponible el botón de arrepentimiento en este sitio, además del correo y el WhatsApp de contacto.',
-      'Las piezas fabricadas con medidas o terminaciones especiales, a pedido de la persona compradora, quedan excluidas del derecho de revocación por haber sido confeccionadas según sus especificaciones.',
-      'Los costos de traslado de una devolución por arrepentimiento están a cargo del vendedor dentro del área de cobertura habitual.',
+      'Las piezas de Casa Wiki se fabrican a pedido. Al confirmar la compra, la persona compradora elige el tinte, el tapizado, la medida o la combinación de la pieza, y el mueble se produce después, con esas especificaciones.',
+      'Por esa razón, y conforme al artículo 1116 del Código Civil y Comercial de la Nación, el derecho de revocación no se aplica a los productos confeccionados conforme a las especificaciones suministradas por el consumidor o claramente personalizados.',
+      'Una vez confirmada la configuración de la pieza, la compra de ese producto no puede revocarse por la vía del botón de arrepentimiento. Sí se mantienen la garantía por defectos de fabricación y el derecho a reclamar por cualquier diferencia entre lo pactado y lo entregado.',
     ],
   },
   {
-    title: '7. Garantía',
+    title: '7. Revocación para piezas no personalizadas',
+    body: [
+      'Cuando la pieza se adquiera sin personalización, la compra puede revocarse dentro de los diez (10) días corridos contados desde la entrega, sin necesidad de justificar el motivo y sin costo alguno, conforme a los artículos 34 de la Ley 24.240 y 1110 del Código Civil y Comercial.',
+      'La revocación se solicita desde el botón de arrepentimiento de este sitio, por correo electrónico o por WhatsApp.',
+      'El traslado de la pieza para la devolución se coordina con Casa Wiki y no genera gasto para la persona compradora.',
+      'El derecho de revocación no cubre el deterioro producido por un uso distinto al normal del mueble, como manchas, quemaduras, cortes o roturas. En esos casos Casa Wiki puede reclamar el costo de la reparación.',
+    ],
+  },
+  {
+    title: '8. Garantía',
     body: [
       'Todas las piezas tienen una garantía de 6 meses por defectos de fabricación, contados desde la entrega.',
       'La garantía no cubre daños por uso inadecuado, golpes, humedad excesiva, exposición directa al sol, limpieza con productos abrasivos ni desgaste normal de la terminación.',
@@ -70,26 +78,26 @@ const SECTIONS = [
     ],
   },
   {
-    title: '8. Responsabilidad',
+    title: '9. Responsabilidad',
     body: [
       'Casa Wiki responde por el cumplimiento de las obligaciones asumidas en estas condiciones y por la calidad de las piezas entregadas, conforme a la normativa de defensa del consumidor.',
       'No responde por demoras atribuibles a terceros, casos fortuitos o de fuerza mayor, ni por el uso de los muebles fuera de las condiciones razonables de uso doméstico.',
     ],
   },
   {
-    title: '9. Propiedad intelectual',
+    title: '10. Propiedad intelectual',
     body: [
       'Los diseños, textos, fotografías y el nombre Casa Wiki son de titularidad propia o se utilizan con autorización. No pueden reproducirse sin consentimiento previo por escrito.',
     ],
   },
   {
-    title: '10. Modificaciones',
+    title: '11. Modificaciones',
     body: [
       'Estas condiciones pueden actualizarse para reflejar cambios en el sitio o en la normativa. La versión vigente es la publicada en esta página, con su fecha de última actualización.',
     ],
   },
   {
-    title: '11. Ley aplicable y jurisdicción',
+    title: '12. Ley aplicable y jurisdicción',
     body: [
       'Estas condiciones se rigen por la legislación argentina, en particular por la Ley 24.240 de Defensa del Consumidor y el Código Civil y Comercial de la Nación.',
       'La persona compradora puede presentar reclamos ante los organismos de defensa del consumidor de su jurisdicción o ante los tribunales de su domicilio.',

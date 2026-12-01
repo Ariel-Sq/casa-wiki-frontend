@@ -19,8 +19,9 @@ const SECTIONS = [
   {
     title: 'Qué es',
     body: [
-      'Es el derecho que tenés como consumidor de dejar sin efecto una compra realizada a distancia dentro de los diez (10) días corridos contados desde que recibís el producto o desde que se celebra el contrato, según lo previsto en el artículo 34 de la Ley 24.240 de Defensa del Consumidor.',
+      'Es el derecho que tenés como consumidor de dejar sin efecto una compra realizada a distancia dentro de los diez (10) días corridos contados desde que recibís el producto, según lo previsto en los artículos 34 de la Ley 24.240 y 1110 del Código Civil y Comercial.',
       'No necesitás justificar el motivo y no tiene ningún costo para vos.',
+      'Las piezas de Casa Wiki se fabrican a pedido, con el tinte, el tapizado, la medida o la combinación que elegís al comprar. Por eso, las piezas ya configuradas con tus especificaciones quedan fuera de este derecho, según el artículo 1116 del Código Civil y Comercial. La garantía por defectos de fabricación sigue vigente en todos los casos.',
     ],
   },
   {
@@ -33,16 +34,16 @@ const SECTIONS = [
   {
     title: 'Qué pasa después',
     body: [
-      'Coordinamos el retiro o la devolución de la pieza, que debe estar sin uso y en su embalaje original.',
-      'Reintegramos el importe total abonado por el mismo medio de pago utilizado, dentro de los plazos previstos por la normativa vigente.',
+      'Coordinamos el retiro o la devolución de la pieza.',
+      'Reintegramos el importe total abonado por el mismo medio de pago utilizado, dentro de los plazos previstos por la normativa vigente. El traslado de la pieza no genera gasto para vos.',
       'Si la compra se hizo con tarjeta, el reintegro se realiza a través de MercadoPago y los plazos de acreditación dependen de la entidad emisora.',
     ],
   },
   {
     title: 'Excepciones',
     body: [
-      'El derecho de revocación no aplica a piezas fabricadas con medidas, tapizados o terminaciones especiales a pedido, por haber sido confeccionadas según tus especificaciones.',
-      'Tampoco aplica a productos que se hayan deteriorado por un uso distinto al previsto.',
+      'No se aplica a piezas confeccionadas según tus especificaciones o claramente personalizadas: tinte, tapizado, medidas o combinación elegidos al momento de la compra (artículo 1116 del Código Civil y Comercial).',
+      'Tampoco cubre el deterioro por un uso distinto al normal del mueble, como manchas, quemaduras, cortes o roturas. En esos casos se puede reclamar el costo de la reparación.',
     ],
   },
 ];
