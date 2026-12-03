@@ -66,7 +66,7 @@ export function SiteHeader({
     <header className="sticky top-0 z-40">
       <div className="bg-olive-dark text-white">
         <div className="shell flex h-8 items-center justify-center gap-3 text-[10px] font-semibold uppercase tracking-[0.18em] md:text-[11px]">
-          <span className="hidden md:inline">Fabricación nacional</span>
+          <span className="hidden md:inline">20% OFF con efectivo o transferencia</span>
           <span className="hidden md:inline text-white/40">·</span>
           <span>6 cuotas fijas con tarjeta</span>
           <span className="hidden md:inline text-white/40">·</span>
