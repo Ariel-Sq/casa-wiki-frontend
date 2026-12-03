@@ -394,6 +394,12 @@ export default async function HomePage() {
               >
                 Ver mesas
               </Link>
+              <Link
+                href="/nosotros"
+                className="text-[12.5px] font-semibold text-olive-dark underline underline-offset-4"
+              >
+                Nuestra historia
+              </Link>
             </div>
           </div>
         </div>

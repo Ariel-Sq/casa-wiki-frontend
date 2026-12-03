@@ -22,7 +22,7 @@ import { cn } from '@/lib/utils';
 const NAV = [
   { label: 'Inicio', href: '/' },
   { label: 'Catálogo & Colecciones', href: '/catalogo' },
-  { label: 'Nosotros', href: '/#manifiesto' },
+  { label: 'Nosotros', href: '/nosotros' },
 ];
 
 export function SiteHeader({
