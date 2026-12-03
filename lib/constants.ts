@@ -8,3 +8,6 @@ export const MAX_INSTALLMENTS = 6;
 
 /** Display-only discount of the cash price vs. the card price (1 - 1/1.25). */
 export const CASH_DISCOUNT_RATE = 0.2;
+
+/** Deposit required on cash/transfer orders (pickup or delivery): 50%. */
+export const OFFLINE_DEPOSIT_RATE = 0.5;

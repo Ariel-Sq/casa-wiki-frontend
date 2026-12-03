@@ -39,6 +39,7 @@ const SECTIONS = [
     title: '4. Precios y medios de pago',
     body: [
       'Los precios se expresan en pesos argentinos. El precio publicado corresponde al pago en efectivo o por transferencia bancaria.',
+      'En las compras en efectivo o por transferencia, con envío o con retiro, se abona una seña del 50% para reservar la pieza e iniciar la fabricación. El saldo restante se abona al recibir o retirar el mueble.',
       'El pago con tarjeta de crédito o débito a través de MercadoPago tiene un recargo del 25% sobre el precio en efectivo, y puede abonarse en hasta 6 cuotas fijas.',
       'Los precios pueden actualizarse sin aviso previo. El precio aplicable es el que figura al momento de confirmar la compra.',
       'La compra se considera perfeccionada cuando se acredita el pago total o la seña acordada, según corresponda.',

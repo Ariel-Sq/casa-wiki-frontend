@@ -147,7 +147,15 @@ export default async function CuentaPage() {
                       </span>
                     </div>
                     <div className="flex items-center gap-4">
-                      <p className="font-display text-[22px]">{formatPrice(order.total)}</p>
+                      <div className="text-right">
+                        <p className="font-display text-[22px]">{formatPrice(order.total)}</p>
+                        {order.depositAmount ? (
+                          <p className="text-[10.5px] text-muted">
+                            Seña {formatPrice(order.depositAmount)} · Saldo{' '}
+                            {formatPrice(order.balanceAmount ?? 0)}
+                          </p>
+                        ) : null}
+                      </div>
                       <Link
                         href={`/checkout/confirmacion/${order.id}`}
                         className="inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2 text-[11px] font-semibold hover:border-olive hover:text-olive-dark"

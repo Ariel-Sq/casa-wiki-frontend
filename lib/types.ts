@@ -122,6 +122,10 @@ export interface Order {
   customerPhone: string;
   deliveryMethod: string;
   deliveryAddress: string;
+  /** Cash/transfer deposit (50%) and the balance due on delivery/pickup. */
+  depositAmount: number | null;
+  balanceAmount: number | null;
+  depositPaidAt: string | null;
   items: OrderItem[];
 }
 
@@ -134,6 +138,9 @@ export interface BackendOrder {
   customerPhone?: string | null;
   deliveryMethod?: string | null;
   deliveryAddress?: string | null;
+  depositAmount?: string | number | null;
+  balanceAmount?: string | number | null;
+  depositPaidAt?: string | null;
   items: Array<{
     id: string;
     productVariationId: string;

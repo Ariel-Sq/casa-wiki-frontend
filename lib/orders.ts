@@ -43,6 +43,15 @@ export function mapOrder(order: BackendOrder): Order {
     customerPhone: order.customerPhone ?? '',
     deliveryMethod: order.deliveryMethod ?? '',
     deliveryAddress: order.deliveryAddress ?? '',
+    depositAmount:
+      order.depositAmount === null || order.depositAmount === undefined
+        ? null
+        : Number(order.depositAmount),
+    balanceAmount:
+      order.balanceAmount === null || order.balanceAmount === undefined
+        ? null
+        : Number(order.balanceAmount),
+    depositPaidAt: order.depositPaidAt ?? null,
     items,
   };
 }

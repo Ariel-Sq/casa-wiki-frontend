@@ -225,6 +225,27 @@ export default async function ConfirmationPage({
               <span className="text-muted">Servicio de montaje</span>
               <span className="text-olive-dark">A coordinar</span>
             </div>
+            {order.depositAmount ? (
+              <>
+                <div className="flex justify-between">
+                  <span className="text-muted">Seña 50% por transferencia</span>
+                  <span className="font-semibold text-olive-dark">
+                    {formatPrice(order.depositAmount)}
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted">
+                    Saldo {order.deliveryMethod === 'pickup' ? 'al retirar' : 'al entregar'}
+                  </span>
+                  <span>{formatPrice(order.balanceAmount ?? 0)}</span>
+                </div>
+                <p className="pt-1 text-[11px] leading-snug text-muted">
+                  {order.depositPaidAt
+                    ? 'Seña acreditada. Coordinamos la entrega por WhatsApp.'
+                    : 'Te enviamos por WhatsApp los datos para transferir la seña.'}
+                </p>
+              </>
+            ) : null}
             <div className="flex items-end justify-between border-t border-line pt-2">
               <span className="text-[13px] font-semibold">Total</span>
               <span className="font-display text-[26px] leading-none">

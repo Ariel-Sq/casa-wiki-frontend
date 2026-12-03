@@ -19,7 +19,7 @@ import { useCart } from './cart-provider';
 import { WhatsAppIcon } from './whatsapp-icon';
 import { MAX_INSTALLMENTS, MERCADOPAGO_SURCHARGE_RATE } from '@/lib/constants';
 import { cn, formatPrice } from '@/lib/utils';
-import { cardPrice } from '@/lib/pricing';
+import { balanceAmount, cardPrice, depositAmount } from '@/lib/pricing';
 
 export function CheckoutClient({ defaultEmail }: { defaultEmail: string }) {
   const { cart, pending: cartPending } = useCart();
@@ -39,6 +39,8 @@ export function CheckoutClient({ defaultEmail }: { defaultEmail: string }) {
   const cardTotal = cardPrice(cart.subtotal);
   const surcharge = cardTotal - cart.subtotal;
   const total = payment === 'mercadopago' ? cardTotal : cart.subtotal;
+  const deposit = payment === 'offline' ? depositAmount(total) : 0;
+  const balance = payment === 'offline' ? balanceAmount(total) : 0;
 
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
@@ -246,8 +248,8 @@ export function CheckoutClient({ defaultEmail }: { defaultEmail: string }) {
                   </span>
                 </span>
                 <span className="mt-1 block text-[11.5px] leading-snug text-muted">
-                  Reservás la pieza ahora y un asesor te envía los datos de transferencia.
-                  Sin recargos.
+                  Reservás la pieza ahora con una seña del 50% por transferencia;
+                  el saldo se abona al recibir o retirar. Sin recargos.
                 </span>
               </span>
             </button>
@@ -347,6 +349,22 @@ export function CheckoutClient({ defaultEmail }: { defaultEmail: string }) {
                 <span className="text-muted">Recargo tarjeta (25%)</span>
                 <span>{formatPrice(surcharge)}</span>
               </div>
+            )}
+            {payment === 'offline' && (
+              <>
+                <div className="flex justify-between">
+                  <span className="text-muted">Seña a transferir (50%)</span>
+                  <span className="font-semibold text-olive-dark">
+                    {formatPrice(deposit)}
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted">
+                    Saldo {delivery === 'pickup' ? 'al retirar' : 'al entregar'}
+                  </span>
+                  <span>{formatPrice(balance)}</span>
+                </div>
+              </>
             )}
             <div className="flex items-end justify-between border-t border-line pt-3">
               <span className="text-[13px] font-semibold">Total</span>
