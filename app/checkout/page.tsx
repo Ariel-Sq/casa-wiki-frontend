@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { getCart } from '@/lib/cart';
+import { getProfile } from '@/lib/profile';
 import { CheckoutClient } from '@/components/checkout-client';
 
 export const dynamic = 'force-dynamic';
@@ -17,9 +18,12 @@ export default async function CheckoutPage() {
   const [cart, session] = await Promise.all([getCart(), getServerSession(authOptions)]);
   if (cart.items.length === 0) redirect('/catalogo');
 
+  // Logged-in shoppers get their saved contact/shipping data pre-filled.
+  const profile = session?.user ? await getProfile() : null;
+
   return (
     <div className="shell py-10">
-      <CheckoutClient defaultEmail={session?.user?.email ?? ''} />
+      <CheckoutClient defaults={profile} />
     </div>
   );
 }

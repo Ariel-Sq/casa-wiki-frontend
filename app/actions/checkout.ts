@@ -5,11 +5,19 @@ import { frontendKeyHeaders } from '@/lib/backend';
 import { identityHeaders } from '@/lib/server-auth';
 
 export interface CheckoutInput {
+  customerFirstName: string;
+  customerLastName: string;
   customerEmail: string;
   customerPhone: string;
   customerDni?: string;
   deliveryMethod: 'delivery' | 'pickup';
   deliveryAddress?: string;
+  deliveryFloor?: string;
+  deliveryApartment?: string;
+  deliveryCity?: string;
+  deliveryState?: string;
+  deliveryPostalCode?: string;
+  deliveryNotes?: string;
   paymentMethod: 'mercadopago' | 'offline';
   idempotencyKey: string;
 }

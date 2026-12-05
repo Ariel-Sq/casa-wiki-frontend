@@ -39,10 +39,18 @@ export function mapOrder(order: BackendOrder): Order {
     total: Number(order.totalAmount ?? subtotal),
     subtotal,
     createdAt: order.createdAt,
+    customerName: order.customerName ?? '',
     customerEmail: order.customerEmail ?? '',
     customerPhone: order.customerPhone ?? '',
+    customerDni: order.customerDni ?? '',
     deliveryMethod: order.deliveryMethod ?? '',
     deliveryAddress: order.deliveryAddress ?? '',
+    deliveryFloor: order.deliveryFloor ?? '',
+    deliveryApartment: order.deliveryApartment ?? '',
+    deliveryCity: order.deliveryCity ?? '',
+    deliveryState: order.deliveryState ?? '',
+    deliveryPostalCode: order.deliveryPostalCode ?? '',
+    deliveryNotes: order.deliveryNotes ?? '',
     depositAmount:
       order.depositAmount === null || order.depositAmount === undefined
         ? null

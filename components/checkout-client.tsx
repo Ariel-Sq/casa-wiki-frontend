@@ -18,18 +18,28 @@ import { createCheckoutAction, type CheckoutInput } from '@/app/actions/checkout
 import { useCart } from './cart-provider';
 import { WhatsAppIcon } from './whatsapp-icon';
 import { MAX_INSTALLMENTS, MERCADOPAGO_SURCHARGE_RATE } from '@/lib/constants';
+import { PROVINCIAS } from '@/lib/provincias';
 import { cn, formatPrice } from '@/lib/utils';
 import { balanceAmount, cardPrice, depositAmount } from '@/lib/pricing';
+import type { Profile } from '@/lib/types';
 
-export function CheckoutClient({ defaultEmail }: { defaultEmail: string }) {
+export function CheckoutClient({ defaults }: { defaults: Profile | null }) {
   const { cart, pending: cartPending } = useCart();
   const router = useRouter();
   const mpEnabled = process.env.NEXT_PUBLIC_MP_ENABLED === 'true';
-  const [email, setEmail] = useState(defaultEmail);
-  const [phone, setPhone] = useState('');
-  const [dni, setDni] = useState('');
+  const [firstName, setFirstName] = useState(defaults?.firstName ?? '');
+  const [lastName, setLastName] = useState(defaults?.lastName ?? '');
+  const [email, setEmail] = useState(defaults?.email ?? '');
+  const [phone, setPhone] = useState(defaults?.phoneNumber ?? '');
+  const [dni, setDni] = useState(defaults?.dni ?? '');
   const [delivery, setDelivery] = useState<'delivery' | 'pickup'>('delivery');
-  const [address, setAddress] = useState('');
+  const [address, setAddress] = useState(defaults?.address ?? '');
+  const [floor, setFloor] = useState(defaults?.floor ?? '');
+  const [apartment, setApartment] = useState(defaults?.apartment ?? '');
+  const [city, setCity] = useState(defaults?.city ?? '');
+  const [state, setState] = useState(defaults?.state ?? '');
+  const [postalCode, setPostalCode] = useState(defaults?.zipCode ?? '');
+  const [notes, setNotes] = useState(defaults?.deliveryNotes ?? '');
   const [payment, setPayment] = useState<'offline' | 'mercadopago'>('offline');
   const [terms, setTerms] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -51,13 +61,35 @@ export function CheckoutClient({ defaultEmail }: { defaultEmail: string }) {
       return;
     }
 
+    if (!firstName.trim() || !lastName.trim() || !dni.trim()) {
+      setError('Completá tu nombre, apellido y DNI.');
+      return;
+    }
+
+    if (delivery === 'delivery') {
+      if (!address.trim() || !city.trim() || !state.trim() || !postalCode.trim()) {
+        setError('Completá la dirección completa: calle y número, localidad, provincia y código postal.');
+        return;
+      }
+    }
+
     setSubmitting(true);
     const payload: CheckoutInput = {
+      customerFirstName: firstName.trim(),
+      customerLastName: lastName.trim(),
       customerEmail: email.trim(),
       customerPhone: phone.trim(),
-      customerDni: dni.trim() || undefined,
+      customerDni: dni.trim(),
       deliveryMethod: delivery,
       deliveryAddress: delivery === 'delivery' ? address.trim() : undefined,
+      deliveryFloor: delivery === 'delivery' ? floor.trim() || undefined : undefined,
+      deliveryApartment:
+        delivery === 'delivery' ? apartment.trim() || undefined : undefined,
+      deliveryCity: delivery === 'delivery' ? city.trim() : undefined,
+      deliveryState: delivery === 'delivery' ? state.trim() : undefined,
+      deliveryPostalCode:
+        delivery === 'delivery' ? postalCode.trim() : undefined,
+      deliveryNotes: delivery === 'delivery' ? notes.trim() || undefined : undefined,
       paymentMethod: payment,
       idempotencyKey,
     };
@@ -112,42 +144,81 @@ export function CheckoutClient({ defaultEmail }: { defaultEmail: string }) {
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <label className="block">
               <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted">
+                Nombre *
+              </span>
+              <input
+                type="text"
+                required
+                autoComplete="given-name"
+                value={firstName}
+                onChange={(event) => setFirstName(event.target.value)}
+                placeholder="Ana"
+                className="field mt-1.5"
+              />
+            </label>
+            <label className="block">
+              <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted">
+                Apellido *
+              </span>
+              <input
+                type="text"
+                required
+                autoComplete="family-name"
+                value={lastName}
+                onChange={(event) => setLastName(event.target.value)}
+                placeholder="Gómez"
+                className="field mt-1.5"
+              />
+            </label>
+            <label className="block">
+              <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted">
+                DNI / CUIT *
+              </span>
+              <input
+                required
+                inputMode="numeric"
+                value={dni}
+                onChange={(event) => setDni(event.target.value)}
+                placeholder="30123456"
+                className="field mt-1.5"
+              />
+            </label>
+            <label className="block">
+              <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted">
                 Correo electrónico *
               </span>
               <input
                 type="email"
                 required
+                autoComplete="email"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 placeholder="ejemplo@casawiki.com"
                 className="field mt-1.5"
               />
             </label>
-            <label className="block">
+            <label className="block sm:col-span-2 sm:max-w-[280px]">
               <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted">
-                Teléfono / WhatsApp *
+                WhatsApp *
               </span>
               <input
                 type="tel"
                 required
+                autoComplete="tel"
                 value={phone}
                 onChange={(event) => setPhone(event.target.value)}
                 placeholder="+54 9 11 0000-0000"
                 className="field mt-1.5"
               />
             </label>
-            <label className="block sm:col-span-2 sm:max-w-[240px]">
-              <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted">
-                DNI / CUIT
-              </span>
-              <input
-                value={dni}
-                onChange={(event) => setDni(event.target.value)}
-                placeholder="Opcional"
-                className="field mt-1.5"
-              />
-            </label>
           </div>
+
+          {defaults && (
+            <p className="mt-4 text-[10.5px] text-muted">
+              Completamos tus datos guardados. Podés modificarlos y se actualizan
+              en tu cuenta.
+            </p>
+          )}
         </section>
 
         <section className="mt-4 rounded-xl border border-line bg-surface p-5 md:p-6">
@@ -197,24 +268,110 @@ export function CheckoutClient({ defaultEmail }: { defaultEmail: string }) {
             </button>
           </div>
 
-          {delivery === 'delivery' && (
-            <label className="mt-4 block">
-              <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted">
-                Dirección de entrega *
-              </span>
-              <textarea
-                required
-                rows={2}
-                value={address}
-                onChange={(event) => setAddress(event.target.value)}
-                placeholder="Calle, número, piso/depto, localidad y código postal"
-                className="field mt-1.5 resize-none"
-              />
-              <span className="mt-1 block text-[10.5px] text-muted">
-                Si el edificio tiene ascensor o acceso especial, lo coordinamos por
-                WhatsApp.
-              </span>
-            </label>
+          {delivery === 'delivery' ? (
+            <div className="mt-5 grid gap-4 sm:grid-cols-6">
+              <label className="block sm:col-span-6">
+                <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted">
+                  Calle y número *
+                </span>
+                <input
+                  required
+                  autoComplete="address-line1"
+                  value={address}
+                  onChange={(event) => setAddress(event.target.value)}
+                  placeholder="Av. Siempre Viva 742"
+                  className="field mt-1.5"
+                />
+              </label>
+              <label className="block sm:col-span-2">
+                <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted">
+                  Piso
+                </span>
+                <input
+                  autoComplete="address-line2"
+                  value={floor}
+                  onChange={(event) => setFloor(event.target.value)}
+                  placeholder="3"
+                  className="field mt-1.5"
+                />
+              </label>
+              <label className="block sm:col-span-2">
+                <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted">
+                  Depto
+                </span>
+                <input
+                  value={apartment}
+                  onChange={(event) => setApartment(event.target.value)}
+                  placeholder="B"
+                  className="field mt-1.5"
+                />
+              </label>
+              <label className="block sm:col-span-2">
+                <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted">
+                  Código postal *
+                </span>
+                <input
+                  required
+                  autoComplete="postal-code"
+                  value={postalCode}
+                  onChange={(event) => setPostalCode(event.target.value)}
+                  placeholder="C1043"
+                  className="field mt-1.5"
+                />
+              </label>
+              <label className="block sm:col-span-3">
+                <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted">
+                  Localidad *
+                </span>
+                <input
+                  required
+                  autoComplete="address-level2"
+                  value={city}
+                  onChange={(event) => setCity(event.target.value)}
+                  placeholder="CABA"
+                  className="field mt-1.5"
+                />
+              </label>
+              <label className="block sm:col-span-3">
+                <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted">
+                  Provincia *
+                </span>
+                <select
+                  required
+                  autoComplete="address-level1"
+                  value={state}
+                  onChange={(event) => setState(event.target.value)}
+                  className="field mt-1.5"
+                >
+                  <option value="">Elegí una provincia</option>
+                  {PROVINCIAS.map((provincia) => (
+                    <option key={provincia} value={provincia}>
+                      {provincia}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="block sm:col-span-6">
+                <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted">
+                  Aclaraciones de entrega
+                </span>
+                <textarea
+                  rows={3}
+                  value={notes}
+                  onChange={(event) => setNotes(event.target.value)}
+                  placeholder="Entre calles, timbre, portón, indicaciones de acceso, horarios en los que hay alguien…"
+                  className="field mt-1.5 resize-none"
+                />
+                <span className="mt-1 block text-[10.5px] text-muted">
+                  Cuanto más claro sea el domicilio, más simple es la entrega.
+                </span>
+              </label>
+            </div>
+          ) : (
+            <p className="mt-4 rounded-lg bg-surface-low px-4 py-3 text-[11.5px] leading-snug text-muted">
+              Retirás en nuestro depósito de Buenos Aires. Te escribimos por WhatsApp
+              para coordinar día, horario y los datos de quien retira.
+            </p>
           )}
         </section>
 

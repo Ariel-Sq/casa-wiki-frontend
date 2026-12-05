@@ -6,8 +6,10 @@ import { getServerSession } from 'next-auth';
 import { ArrowRight, Leaf, Package, Sparkles } from 'lucide-react';
 import { authOptions } from '@/lib/auth';
 import { getOrders } from '@/lib/orders';
+import { getProfile } from '@/lib/profile';
 import { formatPrice } from '@/lib/utils';
 import { WhatsAppIcon } from '@/components/whatsapp-icon';
+import { ProfileForm } from '@/components/profile-form';
 
 export const dynamic = 'force-dynamic';
 
@@ -32,7 +34,7 @@ export default async function CuentaPage() {
   const session = await getServerSession(authOptions);
   if (!session?.user) redirect('/ingresar');
 
-  const orders = await getOrders();
+  const [orders, profile] = await Promise.all([getOrders(), getProfile()]);
 
   return (
     <div className="shell py-10">
@@ -75,7 +77,10 @@ export default async function CuentaPage() {
           </div>
         </aside>
 
-        <section id="pedidos">
+        <div className="space-y-6">
+          {profile && <ProfileForm profile={profile} />}
+
+          <section id="pedidos">
           <div className="flex items-end justify-between">
             <div>
               <p className="eyebrow text-olive-dark">Historial</p>
@@ -168,7 +173,8 @@ export default async function CuentaPage() {
               ))}
             </ul>
           )}
-        </section>
+          </section>
+        </div>
       </div>
     </div>
   );

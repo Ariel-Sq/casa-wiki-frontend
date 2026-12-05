@@ -118,10 +118,18 @@ export interface Order {
   total: number;
   subtotal: number;
   createdAt: string;
+  customerName: string;
   customerEmail: string;
   customerPhone: string;
+  customerDni: string;
   deliveryMethod: string;
   deliveryAddress: string;
+  deliveryFloor: string;
+  deliveryApartment: string;
+  deliveryCity: string;
+  deliveryState: string;
+  deliveryPostalCode: string;
+  deliveryNotes: string;
   /** Cash/transfer deposit (50%) and the balance due on delivery/pickup. */
   depositAmount: number | null;
   balanceAmount: number | null;
@@ -134,10 +142,18 @@ export interface BackendOrder {
   status: string;
   totalAmount: string | number;
   createdAt: string;
+  customerName?: string | null;
   customerEmail?: string | null;
   customerPhone?: string | null;
+  customerDni?: string | null;
   deliveryMethod?: string | null;
   deliveryAddress?: string | null;
+  deliveryFloor?: string | null;
+  deliveryApartment?: string | null;
+  deliveryCity?: string | null;
+  deliveryState?: string | null;
+  deliveryPostalCode?: string | null;
+  deliveryNotes?: string | null;
   depositAmount?: string | number | null;
   balanceAmount?: string | number | null;
   depositPaidAt?: string | null;
@@ -149,4 +165,35 @@ export interface BackendOrder {
     unitPrice: string | number;
     productVariation?: { images?: ProductImage[] } | null;
   }>;
+}
+
+/** Contact + shipping data saved on the shopper's profile. */
+export interface Profile {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phoneNumber: string;
+  dni: string;
+  address: string;
+  floor: string;
+  apartment: string;
+  city: string;
+  state: string;
+  zipCode: string;
+  deliveryNotes: string;
+}
+
+export interface BackendProfile {
+  firstName?: string | null;
+  lastName?: string | null;
+  email?: string | null;
+  phoneNumber?: string | null;
+  dni?: string | null;
+  address?: string | null;
+  floor?: string | null;
+  apartment?: string | null;
+  city?: string | null;
+  state?: string | null;
+  zipCode?: string | null;
+  deliveryNotes?: string | null;
 }

@@ -29,6 +29,34 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+
+/** Structured shipping lines, in the order the courier needs them. */
+function deliveryLines(order: {
+  deliveryAddress: string;
+  deliveryFloor: string;
+  deliveryApartment: string;
+  deliveryCity: string;
+  deliveryState: string;
+  deliveryPostalCode: string;
+  deliveryNotes: string;
+}): string[] {
+  const lines: string[] = [];
+  const street = [
+    order.deliveryAddress,
+    order.deliveryFloor && `Piso ${order.deliveryFloor}`,
+    order.deliveryApartment && `Depto ${order.deliveryApartment}`,
+  ]
+    .filter(Boolean)
+    .join(', ');
+  if (street) lines.push(street);
+  const locality = [order.deliveryCity, order.deliveryState, order.deliveryPostalCode]
+    .filter(Boolean)
+    .join(' · ');
+  if (locality) lines.push(locality);
+  if (order.deliveryNotes) lines.push(`Referencias: ${order.deliveryNotes}`);
+  return lines;
+}
+
 const STEPS = [
   { title: 'Pedido registrado', copy: 'Pago acreditado u orden enviada al equipo de Casa Wiki.' },
   { title: 'Coordinación por WhatsApp', copy: 'Definimos entrega, horarios y acceso.' },
@@ -269,7 +297,12 @@ export default async function ConfirmationPage({
                 <User className="mt-0.5 size-3.5 shrink-0 text-muted" />
                 <div>
                   <dt className="text-[9.5px] uppercase tracking-[0.1em] text-muted">Contacto</dt>
-                  <dd>{order.customerEmail || '—'}</dd>
+                  <dd>
+                    {order.customerName || '—'}
+                    {order.customerDni ? ` · DNI ${order.customerDni}` : ''}
+                    <br />
+                    {order.customerEmail || '—'}
+                  </dd>
                 </div>
               </div>
               <div className="flex gap-2.5">
@@ -278,10 +311,10 @@ export default async function ConfirmationPage({
                   <dt className="text-[9.5px] uppercase tracking-[0.1em] text-muted">
                     {order.deliveryMethod === 'pickup' ? 'Retiro' : 'Destino'}
                   </dt>
-                  <dd>
+                  <dd className="whitespace-pre-line">
                     {order.deliveryMethod === 'pickup'
                       ? 'Nuestro depósito · Buenos Aires'
-                      : order.deliveryAddress || 'A coordinar por WhatsApp'}
+                      : deliveryLines(order).join('\n') || 'A coordinar por WhatsApp'}
                   </dd>
                 </div>
               </div>
