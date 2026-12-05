@@ -41,7 +41,6 @@ export function CheckoutClient({ defaults }: { defaults: Profile | null }) {
   const [postalCode, setPostalCode] = useState(defaults?.zipCode ?? '');
   const [notes, setNotes] = useState(defaults?.deliveryNotes ?? '');
   const [payment, setPayment] = useState<'offline' | 'mercadopago'>('offline');
-  const [terms, setTerms] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const idempotencyKey = useMemo(() => crypto.randomUUID(), []);
@@ -55,11 +54,6 @@ export function CheckoutClient({ defaults }: { defaults: Profile | null }) {
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
     setError(null);
-
-    if (!terms) {
-      setError('Tenés que aceptar los términos y la política de privacidad.');
-      return;
-    }
 
     if (!firstName.trim() || !lastName.trim() || !dni.trim()) {
       setError('Completá tu nombre, apellido y DNI.');
@@ -453,16 +447,6 @@ export function CheckoutClient({ defaults }: { defaults: Profile | null }) {
           </p>
         )}
 
-        <label className="mt-5 flex items-start gap-2.5 text-[11.5px] leading-snug text-muted">
-          <input
-            type="checkbox"
-            checked={terms}
-            onChange={(event) => setTerms(event.target.checked)}
-            className="mt-0.5 accent-olive-dark"
-          />
-          Acepto los términos de compra, la política de privacidad y la coordinación de
-          entrega por WhatsApp.
-        </label>
       </div>
 
       <aside className="lg:sticky lg:top-28 lg:h-fit">
@@ -550,6 +534,18 @@ export function CheckoutClient({ defaults }: { defaults: Profile | null }) {
               </>
             )}
           </button>
+
+          <p className="mt-3 text-center text-[10px] leading-relaxed text-muted">
+            Al confirmar el pedido aceptás los{' '}
+            <Link href="/terminos" className="underline hover:text-olive-dark">
+              términos y condiciones
+            </Link>{' '}
+            y la{' '}
+            <Link href="/privacidad" className="underline hover:text-olive-dark">
+              política de privacidad
+            </Link>
+            .
+          </p>
 
           <div className="mt-4 space-y-2 text-[10.5px] text-muted">
             <p className="flex items-center gap-2">
