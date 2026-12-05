@@ -51,6 +51,11 @@ const SECTIONS = [
       'El plazo estimado de entrega es de 20 días desde la acreditación del pago, por tratarse de piezas de fabricación nacional.',
       'La entrega se coordina por WhatsApp. Está disponible el retiro en nuestro depósito o el envío a domicilio, según la zona, con el costo informado antes de confirmar la compra.',
       'Quien recibe debe revisar la pieza en el momento de la entrega y dejar constancia de cualquier daño visible en el remito o en el plazo de 48 horas.',
+      'Envíos al interior: los envíos fuera de nuestra zona de entrega se realizan por empresa de transporte. La persona compradora puede elegir su empresa de confianza o solicitar que le sugiéramos una.',
+      'El costo del flete se abona directamente a la empresa transportista. Casa Wiki no interviene en ese pago ni lo incluye en el importe de la compra, salvo que se acuerde expresamente otro esquema por WhatsApp.',
+      'La responsabilidad de Casa Wiki en relación con el transporte finaliza en el momento en que la mercadería es entregada a la empresa transportista. No nos hacemos responsables por la manipulación, el deterioro, la pérdida o cualquier daño que ocurra con posterioridad a esa entrega; dicha responsabilidad corresponde a la empresa transportadora.',
+      'Al recibir la encomienda, la persona destinataria debe abrirla delante del personal de la empresa transportadora y verificar el estado de la mercadería antes de firmar el remito de conformidad. Una vez firmado el remito sin observaciones, no se aceptarán reclamos por daños, faltantes o diferencias en el contenido.',
+      'Puede existir un costo de embalaje según las características de la pieza y las condiciones del transporte. Ese costo, cuando corresponda, se informa y se coordina por WhatsApp junto con los detalles de la compra, antes del despacho.',
     ],
   },
   {
