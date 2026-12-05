@@ -55,9 +55,7 @@ export function SiteFooter() {
           <ul className="mt-4 space-y-2.5 text-[13px] text-muted">
             <li><Link href="/nosotros" className="hover:text-olive-dark">Nosotros</Link></li>
             <li><Link href="/cuenta" className="hover:text-olive-dark">Mis pedidos</Link></li>
-            <li><Link href="/arrepentimiento" className="hover:text-olive-dark">Botón de arrepentimiento</Link></li>
             <li><a href="https://wa.me/5491145892000" className="hover:text-olive-dark">Envíos y entregas</a></li>
-            <li><a href="https://wa.me/5491145892000" className="hover:text-olive-dark">Cambios y devoluciones</a></li>
             <li><a href="https://wa.me/5491145892000" className="hover:text-olive-dark">Asesoramiento de medidas</a></li>
           </ul>
         </div>
