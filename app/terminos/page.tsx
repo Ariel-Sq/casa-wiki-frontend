@@ -71,7 +71,6 @@ const SECTIONS = [
     body: [
       'Cuando la pieza se adquiera sin personalización, la compra puede revocarse dentro de los diez (10) días corridos contados desde la entrega, sin necesidad de justificar el motivo y sin costo alguno, conforme a los artículos 34 de la Ley 24.240 y 1110 del Código Civil y Comercial.',
       'La revocación se solicita desde el botón de arrepentimiento de este sitio, por correo electrónico o por WhatsApp.',
-      'En el ejercicio de este derecho de revocación, el traslado de la pieza se coordina con Casa Wiki y no genera gasto para la persona compradora, conforme al artículo 34 de la Ley 24.240.',
       'El derecho de revocación no cubre el deterioro producido por un uso distinto al normal del mueble, como manchas, quemaduras, cortes o roturas. En esos casos Casa Wiki puede reclamar el costo de la reparación.',
     ],
   },
