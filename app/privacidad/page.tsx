@@ -134,7 +134,7 @@ export default function PrivacidadPage() {
             </a>{' '}
             o por{' '}
             <a
-              href="https://wa.me/5491145892000"
+              href="https://wa.me/5491124097141"
               className="underline hover:text-olive-dark"
             >
               WhatsApp

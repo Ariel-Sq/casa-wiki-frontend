@@ -9,7 +9,7 @@ export const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET;
 export const NEXTAUTH_SECRET = process.env.NEXTAUTH_SECRET;
 
 export const WHATSAPP_PHONE =
-  process.env.NEXT_PUBLIC_WHATSAPP_PHONE ?? '5491145892000';
+  process.env.NEXT_PUBLIC_WHATSAPP_PHONE ?? '5491124097141';
 
 /**
  * Search engines only index the site once this is explicitly enabled.

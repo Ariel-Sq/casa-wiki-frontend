@@ -267,7 +267,7 @@ export function SiteHeader({
               Mueblería de álamo macizo con fabricación nacional y terminaciones en laca poliuretánica.
             </p>
             <a
-              href="https://wa.me/5491145892000"
+              href="https://wa.me/5491124097141"
               className="btn mt-6 w-full bg-whatsapp text-white hover:bg-whatsapp-dark"
               target="_blank"
               rel="noreferrer"

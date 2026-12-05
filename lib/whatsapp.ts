@@ -1,6 +1,6 @@
 import { WHATSAPP_PHONE } from './env';
 
-export const WHATSAPP_DISPLAY = '+54 9 11 4589-2000';
+export const WHATSAPP_DISPLAY = '+54 9 11 2409-7141';
 
 export function whatsappUrl(message: string, phone = WHATSAPP_PHONE) {
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;

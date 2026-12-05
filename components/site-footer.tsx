@@ -55,8 +55,8 @@ export function SiteFooter() {
           <ul className="mt-4 space-y-2.5 text-[13px] text-muted">
             <li><Link href="/nosotros" className="hover:text-olive-dark">Nosotros</Link></li>
             <li><Link href="/cuenta" className="hover:text-olive-dark">Mis pedidos</Link></li>
-            <li><a href="https://wa.me/5491145892000" className="hover:text-olive-dark">Envíos y entregas</a></li>
-            <li><a href="https://wa.me/5491145892000" className="hover:text-olive-dark">Asesoramiento de medidas</a></li>
+            <li><a href="https://wa.me/5491124097141" className="hover:text-olive-dark">Envíos y entregas</a></li>
+            <li><a href="https://wa.me/5491124097141" className="hover:text-olive-dark">Asesoramiento de medidas</a></li>
           </ul>
         </div>
 
@@ -69,7 +69,7 @@ export function SiteFooter() {
           </p>
           <NewsletterForm />
           <div className="mt-5 flex items-center gap-3 text-muted">
-            <a href="https://wa.me/5491145892000" aria-label="WhatsApp" className="hover:text-olive-dark">
+            <a href="https://wa.me/5491124097141" aria-label="WhatsApp" className="hover:text-olive-dark">
               <WhatsAppIcon className="size-4.5" />
             </a>
             <a

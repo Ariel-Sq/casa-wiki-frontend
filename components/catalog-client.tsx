@@ -203,7 +203,7 @@ export function CatalogClient({
           proporciones.
         </p>
         <a
-          href="https://wa.me/5491145892000"
+          href="https://wa.me/5491124097141"
           className="btn mt-3 w-full bg-whatsapp py-2.5 text-[11px] uppercase tracking-[0.08em] text-white hover:bg-whatsapp-dark"
         >
           <WhatsAppIcon className="size-3.5" />
@@ -505,7 +505,7 @@ export function CatalogClient({
               </div>
             </div>
             <a
-              href="https://wa.me/5491145892000"
+              href="https://wa.me/5491124097141"
               className="btn shrink-0 bg-whatsapp px-6 py-3 text-[11.5px] uppercase tracking-[0.08em] text-white hover:bg-whatsapp-dark"
             >
               <WhatsAppIcon className="size-4" />
