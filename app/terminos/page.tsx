@@ -71,12 +71,20 @@ const SECTIONS = [
     body: [
       'Cuando la pieza se adquiera sin personalización, la compra puede revocarse dentro de los diez (10) días corridos contados desde la entrega, sin necesidad de justificar el motivo y sin costo alguno, conforme a los artículos 34 de la Ley 24.240 y 1110 del Código Civil y Comercial.',
       'La revocación se solicita desde el botón de arrepentimiento de este sitio, por correo electrónico o por WhatsApp.',
-      'El traslado de la pieza para la devolución se coordina con Casa Wiki y no genera gasto para la persona compradora.',
+      'En el ejercicio de este derecho de revocación, el traslado de la pieza se coordina con Casa Wiki y no genera gasto para la persona compradora, conforme al artículo 34 de la Ley 24.240.',
       'El derecho de revocación no cubre el deterioro producido por un uso distinto al normal del mueble, como manchas, quemaduras, cortes o roturas. En esos casos Casa Wiki puede reclamar el costo de la reparación.',
     ],
   },
   {
-    title: '8. Garantía',
+    title: '8. Cambios y devoluciones',
+    body: [
+      'Los cambios y devoluciones deben coordinarse previamente con Casa Wiki por WhatsApp o por correo electrónico. No se reciben piezas sin coordinación previa.',
+      'Casa Wiki no se hace cargo de los gastos de flete para cambios o devoluciones. La pieza debe ser reintegrada por la persona compradora a nuestro depósito, con previa coordinación.',
+      'No se realizará ningún cambio ni devolución, bajo ninguna excepción, si no se cumplen los términos y condiciones aquí descriptos.',
+    ],
+  },
+  {
+    title: '9. Garantía',
     body: [
       'Todas las piezas tienen una garantía de 6 meses por defectos de fabricación, contados desde la entrega.',
       'La garantía no cubre daños por uso inadecuado, golpes, humedad excesiva, exposición directa al sol, limpieza con productos abrasivos ni desgaste normal de la terminación.',
@@ -84,26 +92,26 @@ const SECTIONS = [
     ],
   },
   {
-    title: '9. Responsabilidad',
+    title: '10. Responsabilidad',
     body: [
       'Casa Wiki responde por el cumplimiento de las obligaciones asumidas en estas condiciones y por la calidad de las piezas entregadas, conforme a la normativa de defensa del consumidor.',
       'No responde por demoras atribuibles a terceros, casos fortuitos o de fuerza mayor, ni por el uso de los muebles fuera de las condiciones razonables de uso doméstico.',
     ],
   },
   {
-    title: '10. Propiedad intelectual',
+    title: '11. Propiedad intelectual',
     body: [
       'Los diseños, textos, fotografías y el nombre Casa Wiki son de titularidad propia o se utilizan con autorización. No pueden reproducirse sin consentimiento previo por escrito.',
     ],
   },
   {
-    title: '11. Modificaciones',
+    title: '12. Modificaciones',
     body: [
       'Estas condiciones pueden actualizarse para reflejar cambios en el sitio o en la normativa. La versión vigente es la publicada en esta página, con su fecha de última actualización.',
     ],
   },
   {
-    title: '12. Ley aplicable y jurisdicción',
+    title: '13. Ley aplicable y jurisdicción',
     body: [
       'Estas condiciones se rigen por la legislación argentina, en particular por la Ley 24.240 de Defensa del Consumidor y el Código Civil y Comercial de la Nación.',
       'La persona compradora puede presentar reclamos ante los organismos de defensa del consumidor de su jurisdicción o ante los tribunales de su domicilio.',
