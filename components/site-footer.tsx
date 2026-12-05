@@ -115,7 +115,7 @@ export function SiteFooter() {
       <div className="border-t border-line">
         <div className="shell flex flex-col items-center justify-between gap-3 py-5 text-[10.5px] text-muted md:flex-row">
           <p>
-            © 2026 Casa Wiki Muebles &amp; Diseño. Todos los derechos reservados.{' '}
+            © 2026 Casa Wiki. Todos los derechos reservados.{' '}
             <Link href="/terminos" className="underline hover:text-olive-dark">
               Términos y condiciones
             </Link>{' '}

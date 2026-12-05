@@ -1,5 +1,5 @@
 /** Brand constants shared by SEO metadata, structured data and the footer. */
-export const SITE_NAME = 'Casa Wiki Muebles & Diseño';
+export const SITE_NAME = 'Casa Wiki';
 export const SITE_SHORT_NAME = 'Casa Wiki';
 export const SITE_DESCRIPTION =
   'Muebles de álamo macizo con fabricación nacional y terminaciones en laca poliuretánica. Piezas simples para todos los días, coordinadas por WhatsApp.';

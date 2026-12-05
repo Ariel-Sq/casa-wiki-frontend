@@ -16,7 +16,7 @@ const SECTIONS = [
   {
     title: '1. Responsable del tratamiento',
     body: [
-      'Los datos personales que se recopilan en este sitio son tratados por Casa Wiki Muebles & Diseño, con domicilio en Buenos Aires, Argentina, y correo de contacto casawiki.tienda@gmail.com.',
+      'Los datos personales que se recopilan en este sitio son tratados por Casa Wiki, con domicilio en Buenos Aires, Argentina, y correo de contacto casawiki.tienda@gmail.com.',
     ],
   },
   {
