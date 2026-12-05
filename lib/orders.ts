@@ -45,6 +45,7 @@ export function mapOrder(order: BackendOrder): Order {
     customerDni: order.customerDni ?? '',
     deliveryMethod: order.deliveryMethod ?? '',
     deliveryAddress: order.deliveryAddress ?? '',
+    deliveryNumber: order.deliveryNumber ?? '',
     deliveryFloor: order.deliveryFloor ?? '',
     deliveryApartment: order.deliveryApartment ?? '',
     deliveryCity: order.deliveryCity ?? '',

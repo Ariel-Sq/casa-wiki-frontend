@@ -33,6 +33,7 @@ export const metadata: Metadata = {
 /** Structured shipping lines, in the order the courier needs them. */
 function deliveryLines(order: {
   deliveryAddress: string;
+  deliveryNumber: string;
   deliveryFloor: string;
   deliveryApartment: string;
   deliveryCity: string;
@@ -42,7 +43,7 @@ function deliveryLines(order: {
 }): string[] {
   const lines: string[] = [];
   const street = [
-    order.deliveryAddress,
+    [order.deliveryAddress, order.deliveryNumber].filter(Boolean).join(' '),
     order.deliveryFloor && `Piso ${order.deliveryFloor}`,
     order.deliveryApartment && `Depto ${order.deliveryApartment}`,
   ]

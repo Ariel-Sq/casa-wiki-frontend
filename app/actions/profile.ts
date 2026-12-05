@@ -20,6 +20,7 @@ export async function saveProfileAction(input: Profile): Promise<ProfileResult> 
     phoneNumber: input.phoneNumber.trim(),
     dni: input.dni.trim(),
     address: input.address.trim(),
+    addressNumber: input.addressNumber.trim(),
     floor: input.floor.trim(),
     apartment: input.apartment.trim(),
     city: input.city.trim(),

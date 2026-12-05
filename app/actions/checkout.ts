@@ -12,6 +12,7 @@ export interface CheckoutInput {
   customerDni?: string;
   deliveryMethod: 'delivery' | 'pickup';
   deliveryAddress?: string;
+  deliveryNumber?: string;
   deliveryFloor?: string;
   deliveryApartment?: string;
   deliveryCity?: string;

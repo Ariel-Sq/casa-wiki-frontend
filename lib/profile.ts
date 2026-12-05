@@ -11,6 +11,7 @@ export function mapProfile(profile: BackendProfile): Profile {
     phoneNumber: profile.phoneNumber ?? '',
     dni: profile.dni ?? '',
     address: profile.address ?? '',
+    addressNumber: profile.addressNumber ?? '',
     floor: profile.floor ?? '',
     apartment: profile.apartment ?? '',
     city: profile.city ?? '',

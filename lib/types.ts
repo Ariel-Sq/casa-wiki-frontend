@@ -124,6 +124,7 @@ export interface Order {
   customerDni: string;
   deliveryMethod: string;
   deliveryAddress: string;
+  deliveryNumber: string;
   deliveryFloor: string;
   deliveryApartment: string;
   deliveryCity: string;
@@ -148,6 +149,7 @@ export interface BackendOrder {
   customerDni?: string | null;
   deliveryMethod?: string | null;
   deliveryAddress?: string | null;
+  deliveryNumber?: string | null;
   deliveryFloor?: string | null;
   deliveryApartment?: string | null;
   deliveryCity?: string | null;
@@ -175,6 +177,7 @@ export interface Profile {
   phoneNumber: string;
   dni: string;
   address: string;
+  addressNumber: string;
   floor: string;
   apartment: string;
   city: string;
@@ -190,6 +193,7 @@ export interface BackendProfile {
   phoneNumber?: string | null;
   dni?: string | null;
   address?: string | null;
+  addressNumber?: string | null;
   floor?: string | null;
   apartment?: string | null;
   city?: string | null;

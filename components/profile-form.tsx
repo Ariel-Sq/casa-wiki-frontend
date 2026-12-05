@@ -91,13 +91,23 @@ export function ProfileForm({ profile }: { profile: Profile }) {
             className="field mt-1.5"
           />
         </label>
-        <label className="block sm:col-span-6">
+        <label className="block sm:col-span-4">
           <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted">
-            Calle y número
+            Calle
           </span>
           <input
             value={form.address}
             onChange={update('address')}
+            className="field mt-1.5"
+          />
+        </label>
+        <label className="block sm:col-span-2">
+          <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted">
+            Número
+          </span>
+          <input
+            value={form.addressNumber}
+            onChange={update('addressNumber')}
             className="field mt-1.5"
           />
         </label>

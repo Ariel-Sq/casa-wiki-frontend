@@ -34,6 +34,7 @@ export function CheckoutClient({ defaults }: { defaults: Profile | null }) {
   const [dni, setDni] = useState(defaults?.dni ?? '');
   const [delivery, setDelivery] = useState<'delivery' | 'pickup'>('delivery');
   const [address, setAddress] = useState(defaults?.address ?? '');
+  const [addressNumber, setAddressNumber] = useState(defaults?.addressNumber ?? '');
   const [floor, setFloor] = useState(defaults?.floor ?? '');
   const [apartment, setApartment] = useState(defaults?.apartment ?? '');
   const [city, setCity] = useState(defaults?.city ?? '');
@@ -61,8 +62,8 @@ export function CheckoutClient({ defaults }: { defaults: Profile | null }) {
     }
 
     if (delivery === 'delivery') {
-      if (!address.trim() || !city.trim() || !state.trim() || !postalCode.trim()) {
-        setError('Completá la dirección completa: calle y número, localidad, provincia y código postal.');
+      if (!address.trim() || !addressNumber.trim() || !city.trim() || !state.trim() || !postalCode.trim()) {
+        setError('Completá la dirección completa: calle, número, localidad, provincia y código postal.');
         return;
       }
     }
@@ -76,6 +77,7 @@ export function CheckoutClient({ defaults }: { defaults: Profile | null }) {
       customerDni: dni.trim(),
       deliveryMethod: delivery,
       deliveryAddress: delivery === 'delivery' ? address.trim() : undefined,
+      deliveryNumber: delivery === 'delivery' ? addressNumber.trim() : undefined,
       deliveryFloor: delivery === 'delivery' ? floor.trim() || undefined : undefined,
       deliveryApartment:
         delivery === 'delivery' ? apartment.trim() || undefined : undefined,
@@ -264,16 +266,28 @@ export function CheckoutClient({ defaults }: { defaults: Profile | null }) {
 
           {delivery === 'delivery' ? (
             <div className="mt-5 grid gap-4 sm:grid-cols-6">
-              <label className="block sm:col-span-6">
+              <label className="block sm:col-span-4">
                 <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted">
-                  Calle y número *
+                  Calle *
                 </span>
                 <input
                   required
                   autoComplete="address-line1"
                   value={address}
                   onChange={(event) => setAddress(event.target.value)}
-                  placeholder="Av. Siempre Viva 742"
+                  placeholder="Av. Siempre Viva"
+                  className="field mt-1.5"
+                />
+              </label>
+              <label className="block sm:col-span-2">
+                <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted">
+                  Número *
+                </span>
+                <input
+                  required
+                  value={addressNumber}
+                  onChange={(event) => setAddressNumber(event.target.value)}
+                  placeholder="742"
                   className="field mt-1.5"
                 />
               </label>
