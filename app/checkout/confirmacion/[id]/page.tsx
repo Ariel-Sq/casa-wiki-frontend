@@ -231,11 +231,17 @@ export default async function ConfirmationPage({
                 </div>
                 <div className="text-right">
                   <p className="text-[13px] font-semibold">
-                    {formatPrice(item.price * item.quantity)}
+                    {formatPrice(
+                      (order.depositAmount
+                        ? item.price
+                        : cardPrice(item.price)) * item.quantity,
+                    )}
                   </p>
-                  <p className="text-[10px] text-muted">
-                    Tarjeta: {formatPrice(cardPrice(item.price * item.quantity))}
-                  </p>
+                  {order.depositAmount ? (
+                    <p className="text-[10px] text-muted">
+                      Con tarjeta: {formatPrice(cardPrice(item.price * item.quantity))}
+                    </p>
+                  ) : null}
                 </div>
               </li>
             ))}
@@ -244,7 +250,7 @@ export default async function ConfirmationPage({
           <div className="mt-4 space-y-2 rounded-xl bg-surface-low p-4 text-[12.5px]">
             <div className="flex justify-between">
               <span className="text-muted">Subtotal productos</span>
-              <span>{formatPrice(order.subtotal)}</span>
+              <span>{formatPrice(order.depositAmount ? order.subtotal : order.total)}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-muted">Envío especializado</span>

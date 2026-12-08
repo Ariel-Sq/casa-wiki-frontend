@@ -386,7 +386,7 @@ export function CatalogClient({
                       </span>
                     </div>
                     <p className="text-[10px] text-muted">
-                      Tarjeta {formatPrice(cardPrice(product.price))} · 6 cuotas fijas de{' '}
+                      Con tarjeta {formatPrice(cardPrice(product.price))} · 6 cuotas fijas de{' '}
                       {formatPrice(cardPrice(product.price) / 6)}
                     </p>
                     <button
@@ -431,7 +431,7 @@ export function CatalogClient({
                         <p className="text-[16px] font-semibold">{formatPrice(product.price)}</p>
                         <p className="text-[10.5px] text-muted">20% OFF efectivo/transf.</p>
                         <p className="text-[10.5px] text-muted">
-                          Tarjeta {formatPrice(cardPrice(product.price))} · 6 cuotas fijas de{' '}
+                          Con tarjeta {formatPrice(cardPrice(product.price))} · 6 cuotas fijas de{' '}
                           {formatPrice(cardPrice(product.price) / 6)}
                         </p>
                       </div>

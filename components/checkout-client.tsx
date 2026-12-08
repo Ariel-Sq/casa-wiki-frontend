@@ -17,7 +17,7 @@ import {
 import { createCheckoutAction, type CheckoutInput } from '@/app/actions/checkout';
 import { useCart } from './cart-provider';
 import { WhatsAppIcon } from './whatsapp-icon';
-import { MAX_INSTALLMENTS, MERCADOPAGO_SURCHARGE_RATE } from '@/lib/constants';
+import { MAX_INSTALLMENTS } from '@/lib/constants';
 import { PROVINCIAS } from '@/lib/provincias';
 import { cn, formatPrice } from '@/lib/utils';
 import { balanceAmount, cardPrice, depositAmount } from '@/lib/pricing';
@@ -47,7 +47,6 @@ export function CheckoutClient({ defaults }: { defaults: Profile | null }) {
   const idempotencyKey = useMemo(() => crypto.randomUUID(), []);
 
   const cardTotal = cardPrice(cart.subtotal);
-  const surcharge = cardTotal - cart.subtotal;
   const total = payment === 'mercadopago' ? cardTotal : cart.subtotal;
   const deposit = payment === 'offline' ? depositAmount(total) : 0;
   const balance = payment === 'offline' ? balanceAmount(total) : 0;
@@ -414,7 +413,7 @@ export function CheckoutClient({ defaults }: { defaults: Profile | null }) {
                 </span>
                 <span className="mt-1 block text-[11.5px] leading-snug text-muted">
                   Reservás la pieza ahora con una seña del 50% por transferencia;
-                  el saldo se abona al recibir o retirar. Sin recargos.
+                  el saldo se abona al recibir o retirar. 20% OFF sobre el precio de lista.
                 </span>
               </span>
             </button>
@@ -437,7 +436,7 @@ export function CheckoutClient({ defaults }: { defaults: Profile | null }) {
                   <span className="text-[13px] font-semibold">Tarjeta o dinero en cuenta</span>
                   {mpEnabled ? (
                     <span className="text-[11px] font-semibold text-muted">
-                      +{Math.round(MERCADOPAGO_SURCHARGE_RATE * 100)}%
+                      {MAX_INSTALLMENTS} cuotas
                     </span>
                   ) : (
                     <span className="rounded-full bg-surface-mid px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.08em] text-muted">
@@ -447,7 +446,7 @@ export function CheckoutClient({ defaults }: { defaults: Profile | null }) {
                 </span>
                 <span className="mt-1 block text-[11.5px] leading-snug text-muted">
                   {mpEnabled
-                    ? `Pagás ahora con MercadoPago en ${MAX_INSTALLMENTS} cuotas fijas. El recargo del 25% corresponde al precio de lista.`
+                    ? `Pagás ahora con MercadoPago en ${MAX_INSTALLMENTS} cuotas fijas, al precio de lista.`
                     : 'Estamos habilitando los pagos con tarjeta. Por ahora coordinamos transferencia o efectivo por WhatsApp.'}
                 </span>
               </span>
@@ -468,43 +467,45 @@ export function CheckoutClient({ defaults }: { defaults: Profile | null }) {
           <h2 className="font-display text-[22px]">Resumen de tu compra</h2>
 
           <ul className="mt-4 space-y-3">
-            {cart.items.map((item) => (
-              <li key={item.cartItemId} className="flex gap-3">
-                <div className="relative size-16 shrink-0 overflow-hidden rounded-lg bg-surface-mid">
-                  {item.image && (
-                    <Image src={item.image} alt={item.name} fill sizes="64px" className="object-cover" />
-                  )}
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="line-clamp-2 text-[12.5px] font-medium leading-snug">
-                    {item.name}
+            {cart.items.map((item) => {
+              const unitPrice =
+                payment === 'mercadopago' ? cardPrice(item.price) : item.price;
+              return (
+                <li key={item.cartItemId} className="flex gap-3">
+                  <div className="relative size-16 shrink-0 overflow-hidden rounded-lg bg-surface-mid">
+                    {item.image && (
+                      <Image src={item.image} alt={item.name} fill sizes="64px" className="object-cover" />
+                    )}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="line-clamp-2 text-[12.5px] font-medium leading-snug">
+                      {item.name}
+                    </p>
+                    <p className="text-[10.5px] text-muted">
+                      {item.quantity} × {formatPrice(unitPrice)}
+                    </p>
+                  </div>
+                  <p className="text-[12.5px] font-semibold">
+                    {formatPrice(unitPrice * item.quantity)}
                   </p>
-                  <p className="text-[10.5px] text-muted">
-                    {item.quantity} × {formatPrice(item.price)}
-                  </p>
-                </div>
-                <p className="text-[12.5px] font-semibold">
-                  {formatPrice(item.price * item.quantity)}
-                </p>
-              </li>
-            ))}
+                </li>
+              );
+            })}
           </ul>
 
           <div className="mt-5 space-y-2 border-t border-line pt-4 text-[12.5px]">
             <div className="flex justify-between">
-              <span className="text-muted">Subtotal (efectivo o transferencia)</span>
-              <span>{formatPrice(cart.subtotal)}</span>
+              <span className="text-muted">
+                {payment === 'mercadopago'
+                  ? 'Subtotal'
+                  : 'Subtotal (efectivo o transferencia)'}
+              </span>
+              <span>{formatPrice(payment === 'mercadopago' ? cardTotal : cart.subtotal)}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-muted">Envío</span>
               <span className="font-semibold text-olive-dark">A coordinar</span>
             </div>
-            {surcharge > 0 && payment === 'mercadopago' && (
-              <div className="flex justify-between">
-                <span className="text-muted">Recargo tarjeta (25%)</span>
-                <span>{formatPrice(surcharge)}</span>
-              </div>
-            )}
             {payment === 'offline' && (
               <>
                 <div className="flex justify-between">
@@ -528,7 +529,7 @@ export function CheckoutClient({ defaults }: { defaults: Profile | null }) {
             <p className="text-right text-[10.5px] leading-snug text-muted">
               {payment === 'offline'
                 ? `Con tarjeta: ${formatPrice(cardTotal)} · ${MAX_INSTALLMENTS} cuotas fijas de ${formatPrice(cardTotal / MAX_INSTALLMENTS)}`
-                : `En efectivo o transferencia: ${formatPrice(cart.subtotal)} (20% OFF)`}
+                : `20% OFF en efectivo o transferencia: ${formatPrice(cart.subtotal)}`}
             </p>
           </div>
 

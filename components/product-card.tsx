@@ -91,7 +91,7 @@ export function ProductCard({
           </span>
         </div>
         <p className="mt-0.5 text-[10.5px] text-muted">
-          Tarjeta {formatPrice(cardPrice(product.price))} · 6 cuotas fijas de{' '}
+          Con tarjeta {formatPrice(cardPrice(product.price))} · 6 cuotas fijas de{' '}
           {formatPrice(cardPrice(product.price) / 6)}
         </p>
 

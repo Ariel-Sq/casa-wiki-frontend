@@ -1,12 +1,13 @@
 export const SESSION_COOKIE = 'casa-wiki-session-id';
 
-/** MercadoPago surcharge over the cash/transfer price (card price = cash × 1.25). */
+/** Card price is the list price: 25% above the cash/transfer price
+ * (cash/transfer pays 20% off the list). */
 export const MERCADOPAGO_SURCHARGE_RATE = 0.25;
 
 /** Installments offered by MercadoPago Checkout Pro. */
 export const MAX_INSTALLMENTS = 6;
 
-/** Display-only discount of the cash price vs. the card price (1 - 1/1.25). */
+/** Display discount of cash/transfer vs. the list (card) price: 20%. */
 export const CASH_DISCOUNT_RATE = 0.2;
 
 /** Deposit required on cash/transfer orders (pickup or delivery): 50%. */

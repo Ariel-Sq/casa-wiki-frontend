@@ -181,7 +181,7 @@ export function CartDrawer() {
               <div className="flex items-end justify-between">
                 <div>
                   <p className="text-[13px] font-semibold">Efectivo o transferencia</p>
-                  <p className="text-[10.5px] text-muted">20% OFF incluido</p>
+                  <p className="text-[10.5px] text-muted">20% OFF sobre precio de lista</p>
                 </div>
                 <p className="font-display text-[28px] leading-none">
                   {formatPrice(cart.subtotal)}
@@ -189,7 +189,7 @@ export function CartDrawer() {
               </div>
               <div className="rounded-lg bg-surface-mid px-3 py-2 text-[11px] text-muted">
                 <div className="flex justify-between gap-2">
-                  <span>Tarjeta</span>
+                  <span>Con tarjeta</span>
                   <span className="font-semibold text-ink">{formatPrice(cardTotal)}</span>
                 </div>
                 <p className="text-right text-[10.5px]">

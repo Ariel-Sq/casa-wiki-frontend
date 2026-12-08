@@ -149,7 +149,7 @@ export default async function HomePage() {
                           {heroProduct.material}
                         </p>
                         <p className="mt-0.5 text-[9.5px] text-muted">
-                          20% OFF efectivo/transf. · Tarjeta{' '}
+                          20% OFF efectivo/transf. · Con tarjeta{' '}
                           {formatPrice(cardPrice(heroProduct.price))}
                         </p>
                       </div>

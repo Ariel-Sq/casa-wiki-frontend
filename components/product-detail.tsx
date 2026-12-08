@@ -153,7 +153,7 @@ export function ProductDetail({ product }: { product: ProductView }) {
             </span>
           </div>
           <p className="mt-1 text-[12px] text-muted">
-            Tarjeta: {formatPrice(cardPrice(variation?.price ?? 0))} · 6 cuotas fijas de{' '}
+            Con tarjeta: {formatPrice(cardPrice(variation?.price ?? 0))} · 6 cuotas fijas de{' '}
             {formatPrice(cardPrice(variation?.price ?? 0) / 6)}
           </p>
           <p className="mt-3 inline-flex items-center gap-2 rounded-lg border border-line bg-surface-low px-3 py-2 text-[11.5px] text-muted">
