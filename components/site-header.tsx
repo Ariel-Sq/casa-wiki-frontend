@@ -212,7 +212,7 @@ export function SiteHeader({
               <input
                 value={term}
                 onChange={(event) => setTerm(event.target.value)}
-                placeholder="Buscar piezas..."
+                placeholder="Buscar productos"
                 className="w-full bg-transparent text-sm outline-none"
                 autoFocus
               />

@@ -336,7 +336,7 @@ export function CatalogClient({
           ) : view === 'grid' ? (
             <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3">
               {visible.map((product) => (
-                <article key={product.id} className="group">
+                <article key={product.id} className="group flex h-full flex-col">
                   <div className="relative overflow-hidden rounded-xl bg-white">
                     <Link href={`/producto/${product.slug}`} className="relative block aspect-[4/5]">
                       {product.image && (
@@ -369,34 +369,38 @@ export function CatalogClient({
                       <Plus className="size-3.5" />
                     </button>
                   </div>
-                  <div className="pt-3">
+                  <div className="flex flex-1 flex-col pt-3">
                     <p className="text-[9.5px] font-semibold uppercase tracking-[0.12em] text-muted">
                       {product.category}
                     </p>
                     <Link href={`/producto/${product.slug}`}>
-                      <h2 className="mt-0.5 font-display text-[17.5px] leading-snug transition-colors group-hover:text-olive-dark">
+                      <h2 className="mt-0.5 line-clamp-2 min-h-[2.8em] font-display text-[17.5px] leading-snug transition-colors group-hover:text-olive-dark">
                         {product.name}
                       </h2>
                     </Link>
-                    <p className="mt-0.5 text-[11px] text-muted">{product.material}</p>
-                    <div className="mt-2 flex flex-wrap items-baseline gap-2">
-                      <p className="text-[15px] font-semibold">{formatPrice(product.price)}</p>
-                      <span className="rounded-full bg-olive-pale px-2 py-0.5 text-[8.5px] font-semibold text-olive-dark">
-                        20% OFF efectivo/transf.
-                      </span>
-                    </div>
-                    <p className="text-[10px] text-muted">
-                      Con tarjeta {formatPrice(cardPrice(product.price))} · 6 cuotas fijas de{' '}
-                      {formatPrice(cardPrice(product.price) / 6)}
+                    <p className="mt-0.5 line-clamp-1 min-h-[1.45em] text-[11px] text-muted">
+                      {product.material ?? '\u00A0'}
                     </p>
-                    <button
-                      type="button"
-                      onClick={() => add(product.variationId, 1)}
-                      disabled={pending}
-                      className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-line bg-surface py-2 text-[10px] font-semibold uppercase tracking-[0.08em] hover:border-olive hover:text-olive-dark disabled:opacity-50"
-                    >
-                      <Plus className="size-3" /> Agregar al carrito
-                    </button>
+                    <div className="mt-auto pt-2">
+                      <div className="flex flex-wrap items-baseline gap-2">
+                        <p className="text-[15px] font-semibold">{formatPrice(product.price)}</p>
+                        <span className="rounded-full bg-olive-pale px-2 py-0.5 text-[8.5px] font-semibold text-olive-dark">
+                          20% OFF efectivo/transf.
+                        </span>
+                      </div>
+                      <p className="text-[10px] text-muted">
+                        Con tarjeta {formatPrice(cardPrice(product.price))} · 6 cuotas fijas de{' '}
+                        {formatPrice(cardPrice(product.price) / 6)}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => add(product.variationId, 1)}
+                        disabled={pending}
+                        className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-line bg-surface py-2 text-[10px] font-semibold uppercase tracking-[0.08em] hover:border-olive hover:text-olive-dark disabled:opacity-50"
+                      >
+                        <Plus className="size-3" /> Agregar al carrito
+                      </button>
+                    </div>
                   </div>
                 </article>
               ))}

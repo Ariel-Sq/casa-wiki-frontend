@@ -26,7 +26,7 @@ export function ProductCard({
   }
 
   return (
-    <article className="group flex flex-col">
+    <article className="group flex h-full flex-col">
       <div className="relative overflow-hidden rounded-xl bg-white">
         <Link
           href={`/producto/${product.slug}`}
@@ -75,35 +75,37 @@ export function ProductCard({
           {product.category}
         </p>
         <Link href={`/producto/${product.slug}`} className="mt-1 flex items-start justify-between gap-2">
-          <h3 className="font-display text-[19px] leading-snug text-ink transition-colors group-hover:text-olive-dark">
+          <h3 className="line-clamp-2 min-h-[2.8em] font-display text-[19px] leading-snug text-ink transition-colors group-hover:text-olive-dark">
             {product.name}
           </h3>
           <ArrowUpRight className="mt-1 size-4 shrink-0 text-muted opacity-0 transition-opacity group-hover:opacity-100" />
         </Link>
-        {product.material && (
-          <p className="mt-0.5 text-[11.5px] text-muted">{product.material}</p>
-        )}
-
-        <div className="mt-2.5 flex flex-wrap items-baseline gap-2">
-          <p className="text-[16px] font-semibold">{formatPrice(product.price)}</p>
-          <span className="rounded-full bg-olive-pale px-2 py-0.5 text-[9px] font-semibold text-olive-dark">
-            20% OFF efectivo/transf.
-          </span>
-        </div>
-        <p className="mt-0.5 text-[10.5px] text-muted">
-          Con tarjeta {formatPrice(cardPrice(product.price))} · 6 cuotas fijas de{' '}
-          {formatPrice(cardPrice(product.price) / 6)}
+        <p className="mt-0.5 line-clamp-1 min-h-[1.45em] text-[11.5px] text-muted">
+          {product.material ?? '\u00A0'}
         </p>
 
-        <button
-          type="button"
-          onClick={handleAdd}
-          disabled={pending || adding}
-          className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-full border border-line bg-surface py-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors hover:border-olive hover:text-olive-dark disabled:opacity-50"
-        >
-          <Plus className="size-3.5" />
-          {adding ? 'Agregando...' : 'Agregar al carrito'}
-        </button>
+        <div className="mt-auto pt-2.5">
+          <div className="flex flex-wrap items-baseline gap-2">
+            <p className="text-[16px] font-semibold">{formatPrice(product.price)}</p>
+            <span className="rounded-full bg-olive-pale px-2 py-0.5 text-[9px] font-semibold text-olive-dark">
+              20% OFF efectivo/transf.
+            </span>
+          </div>
+          <p className="mt-0.5 text-[10.5px] text-muted">
+            Con tarjeta {formatPrice(cardPrice(product.price))} · 6 cuotas fijas de{' '}
+            {formatPrice(cardPrice(product.price) / 6)}
+          </p>
+
+          <button
+            type="button"
+            onClick={handleAdd}
+            disabled={pending || adding}
+            className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-line bg-surface py-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors hover:border-olive hover:text-olive-dark disabled:opacity-50"
+          >
+            <Plus className="size-3.5" />
+            {adding ? 'Agregando...' : 'Agregar al carrito'}
+          </button>
+        </div>
       </div>
     </article>
   );

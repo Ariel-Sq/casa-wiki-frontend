@@ -15,11 +15,10 @@ export function WhatsAppFab() {
       )}
       target="_blank"
       rel="noreferrer"
-      className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2.5 rounded-full bg-whatsapp px-4 py-3 text-[12.5px] font-semibold text-white shadow-lift transition-transform hover:-translate-y-0.5 hover:bg-whatsapp-dark"
+      className="fixed bottom-5 right-5 z-30 grid size-14 place-items-center rounded-full bg-whatsapp text-white shadow-lift transition-transform hover:-translate-y-0.5 hover:bg-whatsapp-dark"
       aria-label="Escribir por WhatsApp"
     >
-      <WhatsAppIcon className="size-5" />
-      <span className="hidden sm:inline">Asesoramiento WhatsApp</span>
+      <WhatsAppIcon className="size-7" />
     </a>
   );
 }

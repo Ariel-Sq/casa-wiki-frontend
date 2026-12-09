@@ -58,6 +58,17 @@
   a {
     -webkit-tap-highlight-color: transparent;
   }
+
+  /* Tailwind v4 preflight leaves buttons with the default arrow cursor. */
+  button:not(:disabled),
+  [role='button']:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
 }
 
 @layer components {

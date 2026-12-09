@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { Instagram, Mail, ShieldCheck, Hammer, Facebook } from 'lucide-react';
 import { WhatsAppIcon } from './whatsapp-icon';
 import { TikTokIcon } from './tiktok-icon';
-import { NewsletterForm } from './newsletter-form';
 import {
   FACEBOOK_URL,
   GMAIL_COMPOSE_URL,
@@ -62,13 +61,12 @@ export function SiteFooter() {
 
         <div>
           <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">
-            Novedades
+            Seguinos
           </h3>
           <p className="mt-4 text-[13px] leading-relaxed text-muted">
-            Enterate de nuevas piezas, lanzamientos y novedades de Casa Wiki.
+            Novedades, lanzamientos y el día a día de Casa Wiki.
           </p>
-          <NewsletterForm />
-          <div className="mt-5 flex items-center gap-3 text-muted">
+          <div className="mt-4 flex items-center gap-4 text-muted">
             <a href="https://wa.me/5491124097141" aria-label="WhatsApp" className="hover:text-olive-dark">
               <WhatsAppIcon className="size-4.5" />
             </a>
