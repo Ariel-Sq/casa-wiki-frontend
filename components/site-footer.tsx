@@ -40,10 +40,10 @@ export function SiteFooter() {
           </h3>
           <ul className="mt-4 space-y-2.5 text-[13px] text-muted">
             <li><Link href="/catalogo" className="hover:text-olive-dark">Colecciones actuales</Link></li>
-            <li><Link href="/catalogo?categoria=comodas" className="hover:text-olive-dark">Cómodas</Link></li>
             <li><Link href="/catalogo?categoria=mesas-de-comedor" className="hover:text-olive-dark">Mesas de comedor</Link></li>
-            <li><Link href="/catalogo?categoria=escritorios" className="hover:text-olive-dark">Escritorios</Link></li>
-            <li><Link href="/catalogo?categoria=racks" className="hover:text-olive-dark">Racks y vajilleros</Link></li>
+            <li><Link href="/catalogo?categoria=mesas-ratonas" className="hover:text-olive-dark">Mesas ratonas</Link></li>
+            <li><Link href="/catalogo?categoria=mesas-de-luz" className="hover:text-olive-dark">Mesas de luz</Link></li>
+            <li><Link href="/catalogo?categoria=combos" className="hover:text-olive-dark">Combos</Link></li>
           </ul>
         </div>
 

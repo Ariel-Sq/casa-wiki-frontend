@@ -125,7 +125,7 @@ export function SiteHeader({
               <input
                 value={term}
                 onChange={(event) => setTerm(event.target.value)}
-                placeholder="Buscar mesas, escritorios, cómodas..."
+                placeholder="Buscar un producto"
                 className="w-[210px] bg-transparent text-[12.5px] outline-none placeholder:text-muted/70"
                 aria-label="Buscar productos"
               />

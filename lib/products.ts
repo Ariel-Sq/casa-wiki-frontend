@@ -116,6 +116,9 @@ export async function getTemplate(
     const template = await backendFetch<ProductTemplate>(
       `/api/product-templates/by-slug/${encodeURIComponent(slugOrId)}`,
     );
+    // Hidden templates (is_active = false, set from the admin) must not be
+    // reachable through a direct product URL either.
+    if (!template.is_active) return null;
     return isAlamoTemplate(template) ? template : null;
   } catch {
     return null;

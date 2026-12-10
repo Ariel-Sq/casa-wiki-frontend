@@ -32,28 +32,19 @@ const SPACES = [
     chip: 'bg-white/70 text-olive-dark',
   },
   {
-    title: 'Dormitorio',
-    copy: 'Refugio y descanso',
-    href: '/catalogo?categoria=comodas,mesas-de-luz&coleccion=Dormitorio',
-    slugs: ['comodas', 'mesas-de-luz'],
+    title: 'Mesas de luz',
+    copy: 'El detalle que acompaña',
+    href: '/catalogo?categoria=mesas-de-luz&coleccion=Mesas de luz',
+    slugs: ['mesas-de-luz'],
     theme: 'bg-olive-pale text-olive-dark',
     muted: 'text-olive-dark/65',
     chip: 'bg-white/70 text-olive-dark',
   },
   {
-    title: 'Escritorios',
-    copy: 'Un lugar para trabajar',
-    href: '/catalogo?categoria=escritorios&coleccion=Escritorios',
-    slugs: ['escritorios'],
-    theme: 'bg-olive-pale text-olive-dark',
-    muted: 'text-olive-dark/65',
-    chip: 'bg-white/70 text-olive-dark',
-  },
-  {
-    title: 'Almacenaje',
-    copy: 'Orden y presencia',
-    href: '/catalogo?categoria=racks,vajilleros&coleccion=Almacenaje',
-    slugs: ['racks', 'vajilleros'],
+    title: 'Combos',
+    copy: 'Todo resuelto en una entrega',
+    href: '/catalogo?categoria=combos&coleccion=Combos',
+    slugs: ['combos'],
     theme: 'bg-olive-pale text-olive-dark',
     muted: 'text-olive-dark/65',
     chip: 'bg-white/70 text-olive-dark',
@@ -66,6 +57,13 @@ export default async function HomePage() {
   const products = await getCatalogProducts();
   const featured = products.filter((product) => product.featured);
   const gridProducts = (featured.length ? featured : products).slice(0, 8);
+
+  // Only show the "spaces" that still have visible pieces: the store hides
+  // every category except tables for now, and an empty card looks broken.
+  const spaces = SPACES.map((space) => ({
+    ...space,
+    items: products.filter((item) => space.slugs.includes(item.categorySlug)),
+  })).filter((space) => space.items.length > 0);
   const heroProduct =
     products.find(
       (product) =>
@@ -75,8 +73,8 @@ export default async function HomePage() {
     products.find((product) => product.categorySlug === 'mesas-de-comedor') ??
     products[0];
   const manifestoProduct =
-    products.find((product) => product.categorySlug === 'comodas') ??
-    products.find((product) => product.categorySlug === 'escritorios') ??
+    products.find((product) => product.categorySlug === 'mesas-ratonas') ??
+    products.find((product) => product.categorySlug === 'mesas-de-luz') ??
     heroProduct;
 
   return (
@@ -229,14 +227,18 @@ export default async function HomePage() {
           </Link>
         </div>
 
-        <div className="mt-7 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-          {SPACES.map((space) => {
-            const product = products.find((item) =>
-              space.slugs.includes(item.categorySlug),
-            );
-            const count = products.filter((item) =>
-              space.slugs.includes(item.categorySlug),
-            ).length;
+        <div
+          className={`mt-7 grid grid-cols-2 gap-3 lg:gap-4 ${
+            spaces.length === 2
+              ? 'lg:grid-cols-2'
+              : spaces.length === 3
+                ? 'lg:grid-cols-3'
+                : 'lg:grid-cols-4'
+          }`}
+        >
+          {spaces.map((space) => {
+            const product = space.items[0];
+            const count = space.items.length;
 
             return (
               <Link
@@ -287,17 +289,23 @@ export default async function HomePage() {
               </h2>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              {['Todos', 'Mesas', 'Escritorios', 'Almacenaje'].map((tab, index) => (
+              {[
+                { label: 'Todos', href: '/catalogo' },
+                { label: 'Mesas', href: '/catalogo?categoria=mesas-de-comedor' },
+                { label: 'Ratonas', href: '/catalogo?categoria=mesas-ratonas' },
+                { label: 'Mesas de luz', href: '/catalogo?categoria=mesas-de-luz' },
+                { label: 'Combos', href: '/catalogo?categoria=combos' },
+              ].map((tab, index) => (
                 <Link
-                  key={tab}
-                  href="/catalogo"
+                  key={tab.label}
+                  href={tab.href}
                   className={
                     index === 0
                       ? 'rounded-full bg-olive px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-white'
                       : 'rounded-full border border-line bg-surface px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted hover:border-olive hover:text-olive-dark'
                   }
                 >
-                  {tab}
+                  {tab.label}
                 </Link>
               ))}
             </div>
