@@ -19,7 +19,17 @@ const SECTIONS = [
     title: '1. Vendedor',
     body: [
       'Este sitio es operado por Casa Wiki, con domicilio en la provincia de Buenos Aires, República Argentina, y correo de contacto casawiki.tienda@gmail.com.',
-      'Los datos fiscales del vendedor se informan en la confirmación de cada compra y en el comprobante que se emite al acreditarse el pago.',
+      <>
+        Los datos fiscales del vendedor están publicados en la página{' '}
+        <Link
+          href="/datos-del-comerciante"
+          className="underline hover:text-olive-dark"
+        >
+          Datos del comerciante
+        </Link>
+        , se informan en la confirmación de cada compra y figuran en el
+        comprobante que se emite al acreditarse el pago.
+      </>,
     ],
   },
   {

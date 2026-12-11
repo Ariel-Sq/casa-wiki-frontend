@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { SITE_INDEXABLE } from '@/lib/env';
 import { gmailComposeUrl } from '@/lib/site';
 
@@ -17,6 +18,16 @@ const SECTIONS = [
     title: '1. Responsable del tratamiento',
     body: [
       'Los datos personales que se recopilan en este sitio son tratados por Casa Wiki, con domicilio en Buenos Aires, Argentina, y correo de contacto casawiki.tienda@gmail.com.',
+      <>
+        Los datos del titular del comercio están publicados en la página{' '}
+        <Link
+          href="/datos-del-comerciante"
+          className="underline hover:text-olive-dark"
+        >
+          Datos del comerciante
+        </Link>
+        .
+      </>,
     ],
   },
   {
@@ -107,9 +118,9 @@ export default function PrivacidadPage() {
             <section key={section.title}>
               <h2 className="font-display text-[21px] leading-snug">{section.title}</h2>
               <div className="mt-3 space-y-3">
-                {section.body.map((paragraph) => (
+                {section.body.map((paragraph, index) => (
                   <p
-                    key={paragraph.slice(0, 40)}
+                    key={index}
                     className="text-[13.5px] leading-relaxed text-muted"
                   >
                     {paragraph}

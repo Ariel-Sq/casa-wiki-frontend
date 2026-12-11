@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 export interface LegalSection {
   title: string;
-  body: string[];
+  body: ReactNode[];
 }
 
 interface LegalPageProps {
@@ -44,9 +44,9 @@ export function LegalPage({
                 {section.title}
               </h2>
               <div className="mt-3 space-y-3">
-                {section.body.map((paragraph) => (
+                {section.body.map((paragraph, index) => (
                   <p
-                    key={paragraph.slice(0, 40)}
+                    key={index}
                     className="text-[13.5px] leading-relaxed text-muted"
                   >
                     {paragraph}
