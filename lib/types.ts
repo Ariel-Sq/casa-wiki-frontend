@@ -35,7 +35,6 @@ export interface ProductVariation {
   sku: string;
   name: string;
   price: string;
-  stock: number;
   attributes: Record<string, string>;
   is_active: boolean;
   sort_order: number;
@@ -83,7 +82,6 @@ export interface CartItem {
   price: number;
   image: string;
   quantity: number;
-  stock: number;
 }
 
 export interface Cart {

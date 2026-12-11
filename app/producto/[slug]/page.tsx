@@ -22,7 +22,7 @@ export async function generateMetadata({
 
   const description =
     template.description ??
-    `${template.name} — mueble de álamo macizo de Casa Wiki, fabricación nacional.`;
+    `${template.name} — mueble de madera maciza de Casa Wiki, fabricación nacional.`;
   const firstImage = (template.variations ?? [])
     .flatMap((variation) => variation.images ?? [])
     .map((image) => backendImageUrl(image))
@@ -57,7 +57,6 @@ export default async function ProductPage({
       id: variation.id,
       name: variation.name,
       price: Number(variation.price),
-      stock: variation.stock,
       attributes: variation.attributes ?? {},
       images: (variation.images ?? [])
         .slice()
@@ -103,7 +102,7 @@ export default async function ProductPage({
     name: template.name,
     description:
       template.description ??
-      `${template.name} — mueble de álamo macizo, fabricación nacional.`,
+      `${template.name} — mueble de madera maciza, fabricación nacional.`,
     image: schemaImages,
     sku: variations[0]?.id,
     category: category?.name,

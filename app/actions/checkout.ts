@@ -48,12 +48,6 @@ export async function createCheckoutAction(
     const data = await res.json().catch(() => ({}));
 
     if (!res.ok) {
-      if (data?.error === 'INSUFFICIENT_STOCK') {
-        return {
-          error:
-            'No pudimos confirmar esa cantidad. Ajustá las unidades e intentá de nuevo.',
-        };
-      }
       return {
         error:
           typeof data?.message === 'string'

@@ -34,7 +34,6 @@ export interface ProductView {
     id: string;
     name: string;
     price: number;
-    stock: number;
     attributes: Record<string, string>;
     images: string[];
   }>;
@@ -57,8 +56,6 @@ export function ProductDetail({ product }: { product: ProductView }) {
   const images = variation?.images?.length
     ? variation.images
     : product.variations.flatMap((item) => item.images).slice(0, 1);
-
-  const maxStock = Math.max(1, variation?.stock ?? 1);
 
   async function handleAdd() {
     if (!variation) return;
@@ -168,7 +165,7 @@ export function ProductDetail({ product }: { product: ProductView }) {
             )}
           >
             {product.description ||
-              'Mueble de álamo macizo con terminación en laca poliuretánica, fabricado en Argentina. Simple, resistente y pensado para el uso diario.'}
+              'Mueble de madera maciza con terminación en laca poliuretánica, fabricado en Argentina. Simple, resistente y pensado para el uso diario.'}
           </p>
           {product.description.length > 220 && (
             <button
@@ -200,7 +197,6 @@ export function ProductDetail({ product }: { product: ProductView }) {
                       setActiveImage(0);
                       setQuantity(1);
                     }}
-                    disabled={item.stock <= 0}
                     className={cn(
                       'rounded-lg border px-3.5 py-2 text-[12px] transition-colors disabled:cursor-not-allowed disabled:opacity-40',
                       item.id === variation?.id
@@ -229,8 +225,7 @@ export function ProductDetail({ product }: { product: ProductView }) {
               <span className="min-w-5 text-center text-[14px] font-semibold">{quantity}</span>
               <button
                 type="button"
-                onClick={() => setQuantity((value) => Math.min(maxStock, value + 1))}
-                disabled={quantity >= maxStock}
+                onClick={() => setQuantity((value) => value + 1)}
                 className="disabled:opacity-30"
                 aria-label="Sumar"
               >
@@ -241,7 +236,7 @@ export function ProductDetail({ product }: { product: ProductView }) {
             <button
               type="button"
               onClick={handleAdd}
-              disabled={pending || adding || !variation || variation.stock <= 0}
+              disabled={pending || adding || !variation}
               className="btn btn-primary flex-1 py-3.5 text-[12.5px] uppercase tracking-[0.08em] disabled:opacity-50"
             >
               {added ? (
@@ -269,7 +264,12 @@ export function ProductDetail({ product }: { product: ProductView }) {
 
           <div className="mt-6 grid grid-cols-3 gap-2 border-y border-line py-4 text-center">
             {[
-              { icon: TreePine, label: 'Álamo macizo' },
+              {
+                icon: TreePine,
+                label: variation?.attributes?.material
+                  ? `${variation.attributes.material} macizo`
+                  : 'Madera maciza',
+              },
               { icon: Truck, label: 'Envío coordinado' },
               { icon: ShieldCheck, label: 'Garantía 6 meses' },
             ].map((item) => (
@@ -308,9 +308,10 @@ export function ProductDetail({ product }: { product: ProductView }) {
                 <ChevronDown className="size-4 transition-transform group-open:rotate-180" />
               </summary>
               <p className="mt-2.5 text-[12px] leading-relaxed text-muted">
-                Álamo macizo con terminación en laca poliuretánica. Limpiar con paño húmedo y
-                secar; evitar exposición directa al sol y productos abrasivos. Cada pieza
-                puede variar levemente en veta y tono por su origen natural.
+                {variation?.attributes?.material ?? 'Madera maciza'} con terminación en laca
+                poliuretánica. Limpiar con paño húmedo y secar; evitar exposición directa al
+                sol y productos abrasivos. Cada pieza puede variar levemente en veta y tono
+                por su origen natural.
               </p>
             </details>
             <details className="group py-3.5">

@@ -25,7 +25,6 @@ export function mapCart(cart: BackendCart): Cart {
       price: unitPrice,
       image: backendImageUrl(main),
       quantity: item.quantity,
-      stock: variation?.stock ?? 0,
     };
   });
 

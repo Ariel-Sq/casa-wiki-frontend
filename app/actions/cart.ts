@@ -25,9 +25,6 @@ async function mutate(
     return { cart: mapCart(cart) };
   } catch (error) {
     const message = error instanceof Error ? error.message : '';
-    if (message.includes('insufficient stock') || message.includes('stock')) {
-      return { error: 'No pudimos agregar esa cantidad. Probá con menos unidades.' };
-    }
     if (message.includes('(401)')) {
       return { error: 'Tu sesión venció. Volvé a ingresar.' };
     }

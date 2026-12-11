@@ -139,7 +139,7 @@ export function CartDrawer() {
                         </span>
                         <button
                           type="button"
-                          disabled={pending || item.quantity >= item.stock}
+                          disabled={pending}
                           onClick={() => update(item.cartItemId, item.quantity + 1)}
                           className="disabled:opacity-30"
                           aria-label="Sumar una unidad"

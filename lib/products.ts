@@ -11,46 +11,16 @@ export interface CatalogProduct {
   categorySlug: string;
   image: string;
   images: string[];
-  stock: number;
   featured: boolean;
   variationCount: number;
   variationId: string;
 }
 
-
-function normalize(value: string): string {
-  return value
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
-}
-
-/**
- * Casa Wiki sells álamo only for now. Any template that mentions petiribí
- * (in its name, description or variation materials) is hidden from the
- * storefront, including direct product URLs.
- */
-export function isAlamoTemplate(template: ProductTemplate): boolean {
-  if (normalize(template.name).includes('petiribi')) return false;
-
-  const variations = template.variations ?? [];
-  if (
-    variations.some((variation) =>
-      normalize(variation.attributes?.material ?? '').includes('petiribi'),
-    )
-  ) {
-    return false;
-  }
-
-  const active = variations.filter((v) => v.is_active && v.stock > 0);
-  return (
-    active.length > 0 &&
-    active.every((v) => normalize(v.attributes?.material ?? '').includes('alamo'))
-  );
-}
-
 function activeVariations(template: ProductTemplate): ProductVariation[] {
-  return (template.variations ?? []).filter((v) => v.is_active && v.stock > 0);
+  // Visibility is owned by the admin panel (`is_active`). This store does not
+  // track inventory and has no material filter: whatever the owner publishes
+  // is what the storefront shows.
+  return (template.variations ?? []).filter((v) => v.is_active);
 }
 
 export function toCatalogProduct(
@@ -84,7 +54,6 @@ export function toCatalogProduct(
     categorySlug: category?.slug ?? 'muebles',
     image: images[0] ?? '',
     images,
-    stock: variations.reduce((sum, v) => sum + v.stock, 0),
     featured: template.is_featured,
     variationCount: variations.length,
     variationId: cheapest.id,
@@ -94,7 +63,7 @@ export function toCatalogProduct(
 export async function getCatalogProducts(): Promise<CatalogProduct[]> {
   const templates = await backendFetch<ProductTemplate[]>('/api/product-templates');
   return templates
-    .filter((t) => t.is_active && isAlamoTemplate(t))
+    .filter((t) => t.is_active)
     .map(toCatalogProduct)
     .filter((p): p is CatalogProduct => p !== null);
 }
@@ -118,8 +87,7 @@ export async function getTemplate(
     );
     // Hidden templates (is_active = false, set from the admin) must not be
     // reachable through a direct product URL either.
-    if (!template.is_active) return null;
-    return isAlamoTemplate(template) ? template : null;
+    return template.is_active ? template : null;
   } catch {
     return null;
   }
