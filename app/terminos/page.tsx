@@ -18,18 +18,9 @@ const SECTIONS = [
   {
     title: '1. Vendedor',
     body: [
-      'Este sitio es operado por Casa Wiki, con domicilio en la provincia de Buenos Aires, República Argentina, y correo de contacto casawiki.tienda@gmail.com.',
-      <>
-        Los datos fiscales del vendedor están publicados en la página{' '}
-        <Link
-          href="/datos-del-comerciante"
-          className="underline hover:text-olive-dark"
-        >
-          Datos del comerciante
-        </Link>
-        , se informan en la confirmación de cada compra y figuran en el
-        comprobante que se emite al acreditarse el pago.
-      </>,
+      'Este sitio es operado por Casa Wiki, nombre de fantasía de Jorge Ariel Squatrito, CUIT 20-34148461-9, con domicilio en Tortuguitas, Malvinas Argentinas, provincia de Buenos Aires, República Argentina.',
+      'Correo de contacto: casawiki.tienda@gmail.com. Teléfono: 11 2409 7141.',
+      'Los datos fiscales del vendedor se informan además en la confirmación de cada compra y en el comprobante que se emite al acreditarse el pago.',
     ],
   },
   {

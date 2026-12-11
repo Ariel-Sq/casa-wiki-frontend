@@ -122,13 +122,6 @@ export function SiteFooter() {
               Política de privacidad
             </Link>{' '}
             ·{' '}
-            <Link
-              href="/datos-del-comerciante"
-              className="underline hover:text-olive-dark"
-            >
-              Datos del comerciante
-            </Link>{' '}
-            ·{' '}
             <Link href="/arrepentimiento" className="underline hover:text-olive-dark">
               Botón de arrepentimiento
             </Link>
