@@ -71,7 +71,15 @@ export function CatalogClient({
       case 'nombre':
         return list.sort((a, b) => a.name.localeCompare(b.name, 'es'));
       default:
-        return list.sort((a, b) => Number(b.featured) - Number(a.featured));
+        // "Recomendados" follows the category order set in the panel
+        // (Combos → Mesas de comedor → Mesas ratonas → Mesas de luz), with
+        // featured pieces first inside each category.
+        return list.sort(
+          (a, b) =>
+            a.categorySort - b.categorySort ||
+            Number(b.featured) - Number(a.featured) ||
+            a.name.localeCompare(b.name, 'es'),
+        );
     }
   }, [products, selectedCategories, maxPrice, query, sort]);
 

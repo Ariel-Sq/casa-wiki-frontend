@@ -9,6 +9,7 @@ export interface CatalogProduct {
   material: string;
   category: string;
   categorySlug: string;
+  categorySort: number;
   image: string;
   images: string[];
   featured: boolean;
@@ -52,6 +53,7 @@ export function toCatalogProduct(
     material: cheapest.attributes?.material ?? '',
     category: category?.name ?? 'Muebles',
     categorySlug: category?.slug ?? 'muebles',
+    categorySort: category?.sort_order ?? 999,
     image: images[0] ?? '',
     images,
     featured: template.is_featured,
