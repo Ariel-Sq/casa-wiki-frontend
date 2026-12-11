@@ -1,10 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { Playfair_Display, Plus_Jakarta_Sans } from 'next/font/google';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth';
-import { getCart } from '@/lib/cart';
-import { CartProvider } from '@/components/cart-provider';
+import { Providers } from '@/components/providers';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { CartDrawer } from '@/components/cart-drawer';
@@ -130,26 +127,18 @@ export default async function RootLayout({
 }: {
   children: ReactNode;
 }) {
-  const [session, cart] = await Promise.all([getServerSession(authOptions), getCart()]);
-
   return (
     <html lang="es" className={`${playfair.variable} ${jakarta.variable}`}>
       <body>
         <JsonLd data={organizationSchema()} />
-        <CartProvider initialCart={cart}>
-          <SiteHeader
-            user={
-              session?.user
-                ? { name: session.user.name ?? '', email: session.user.email ?? '' }
-                : null
-            }
-          />
+        <Providers>
+          <SiteHeader />
           <main className="min-h-[60vh]">{children}</main>
           <SiteFooter />
           <CartDrawer />
           <WhatsAppFab />
           <Analytics />
-        </CartProvider>
+        </Providers>
       </body>
     </html>
   );

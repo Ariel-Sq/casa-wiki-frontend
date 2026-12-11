@@ -1,6 +1,5 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
 import { backendFetch } from '@/lib/backend';
 import { mapCart } from '@/lib/cart';
 import { identityHeaders } from '@/lib/server-auth';
@@ -21,7 +20,6 @@ async function mutate(
       ...init,
       headers: await identityHeaders(),
     });
-    revalidatePath('/', 'layout');
     return { cart: mapCart(cart) };
   } catch (error) {
     const message = error instanceof Error ? error.message : '';

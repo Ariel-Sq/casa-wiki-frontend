@@ -9,7 +9,7 @@ import { SITE_URL } from '@/lib/env';
 import { getCatalogProducts, getTemplate } from '@/lib/products';
 import { SITE_NAME } from '@/lib/site';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export async function generateMetadata({
   params,

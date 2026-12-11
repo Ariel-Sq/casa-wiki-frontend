@@ -15,7 +15,7 @@ import { formatPrice } from '@/lib/utils';
 import { cardPrice } from '@/lib/pricing';
 import { whatsappUrl } from '@/lib/whatsapp';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },

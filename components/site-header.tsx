@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { signOut } from 'next-auth/react';
+import { signOut, useSession } from 'next-auth/react';
 import { useEffect, useRef, useState } from 'react';
 import {
   ChevronDown,
@@ -25,12 +25,12 @@ const NAV = [
   { label: 'Nosotros', href: '/nosotros' },
 ];
 
-export function SiteHeader({
-  user,
-}: {
-  user: { name: string; email: string } | null;
-}) {
+export function SiteHeader() {
   const { cart, setOpen } = useCart();
+  const { data: session } = useSession();
+  const user = session?.user
+    ? { name: session.user.name ?? '', email: session.user.email ?? '' }
+    : null;
   const [menuOpen, setMenuOpen] = useState(false);
   const [userOpen, setUserOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);

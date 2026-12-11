@@ -2,8 +2,6 @@ import type { Metadata } from 'next';
 import { CatalogClient } from '@/components/catalog-client';
 import { getCatalogProducts, getCategories } from '@/lib/products';
 
-export const dynamic = 'force-dynamic';
-
 export const metadata: Metadata = {
   title: 'Catálogo de muebles',
   description:

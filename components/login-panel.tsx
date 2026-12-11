@@ -3,10 +3,8 @@
 import { useState } from 'react';
 import { signIn } from 'next-auth/react';
 import { ArrowRight } from 'lucide-react';
-import { cn } from '@/lib/utils';
 
 export function LoginPanel() {
-  const [tab, setTab] = useState<'login' | 'register'>('login');
   const [loading, setLoading] = useState(false);
 
   async function handleGoogle() {
@@ -15,25 +13,11 @@ export function LoginPanel() {
   }
 
   return (
-    <div className="w-full max-w-md">
-      <div className="flex rounded-full border border-line bg-surface-low p-1">
-        {[
-          { id: 'login', label: 'Iniciar sesión' },
-          { id: 'register', label: 'Crear cuenta' },
-        ].map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => setTab(item.id as 'login' | 'register')}
-            className={cn(
-              'flex-1 rounded-full py-2.5 text-[12.5px] font-semibold transition-colors',
-              tab === item.id ? 'bg-olive text-white shadow-soft' : 'text-muted',
-            )}
-          >
-            {item.label}
-          </button>
-        ))}
-      </div>
+    <div className="mx-auto w-full max-w-md">
+      <p className="text-center text-[13px] leading-relaxed text-muted">
+        Ingresá con tu cuenta de Google. Es la forma más rápida y segura: no
+        guardamos contraseñas.
+      </p>
 
       <button
         type="button"
@@ -59,25 +43,9 @@ export function LoginPanel() {
             d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l3.98 3.09C6.22 6.86 8.87 4.75 12 4.75Z"
           />
         </svg>
-        {loading ? 'Conectando...' : tab === 'login' ? 'Ingresar con Google' : 'Crear cuenta con Google'}
+        {loading ? 'Conectando...' : 'Continuar con Google'}
         {!loading && <ArrowRight className="size-4" />}
       </button>
-
-      <div className="my-6 flex items-center gap-3">
-        <span className="h-px flex-1 bg-line" />
-        <span className="text-[10.5px] uppercase tracking-[0.12em] text-muted">
-          o continuá con tu correo
-        </span>
-        <span className="h-px flex-1 bg-line" />
-      </div>
-
-      <div className="rounded-xl border border-dashed border-line bg-surface-low p-4 text-center">
-        <p className="text-[12px] font-semibold">Acceso con correo y contraseña</p>
-        <p className="mt-1 text-[11px] leading-relaxed text-muted">
-          Estamos terminando la verificación por correo. Mientras tanto, ingresá con
-          Google: usamos tu identidad verificada y nunca guardamos contraseñas.
-        </p>
-      </div>
 
       <p className="mt-5 text-center text-[10.5px] leading-relaxed text-muted">
         Al continuar, aceptás nuestros{' '}

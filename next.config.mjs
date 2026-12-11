@@ -3,6 +3,11 @@ const backend = process.env.BACKEND_URL ?? 'http://localhost:8081';
 
 const nextConfig = {
   images: {
+    // AVIF/WebP are noticeably lighter than the default, and a long optimizer
+    // cache means repeat views serve the image from the edge instead of
+    // re-optimizing it after 60 seconds.
+    formats: ['image/avif', 'image/webp'],
+    minimumCacheTTL: 2678400,
     remotePatterns: [
       {
         protocol: 'http',

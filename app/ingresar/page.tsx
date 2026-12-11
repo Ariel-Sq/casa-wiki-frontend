@@ -100,8 +100,7 @@ export default async function IngresarPage() {
               ))}
             </ul>
 
-            <div className="mt-auto flex items-center justify-between pt-10 text-[9.5px] uppercase tracking-[0.16em] text-white/55">
-              <span>Est. 2021 · Buenos Aires — Córdoba</span>
+            <div className="mt-auto flex items-center justify-end pt-10 text-[9.5px] uppercase tracking-[0.16em] text-white/55">
               <span className="inline-flex items-center gap-1.5">
                 <span className="size-1.5 rounded-full bg-olive-soft" /> Soporte personalizado
               </span>

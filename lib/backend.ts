@@ -18,22 +18,33 @@ export function backendImageUrl(
   return '';
 }
 
+export interface BackendFetchInit extends RequestInit {
+  headers?: Record<string, string>;
+  /** Opt into Next's data cache instead of the default `no-store`. */
+  next?: { revalidate?: number | false; tags?: string[] };
+}
+
 /**
- * Server-side fetch against the legas-backend API. Never import from a
+ * Server-side fetch against the casa-wiki backend API. Never import from a
  * client component: it would expose the internal backend URL.
+ *
+ * Read-only catalogue data opts into the data cache with
+ * `{ next: { revalidate, tags } }`. Everything else stays `no-store` so
+ * carts, orders and account data are never served stale.
  */
 export async function backendFetch<T>(
   path: string,
-  init: RequestInit & { headers?: Record<string, string> } = {},
+  init: BackendFetchInit = {},
 ): Promise<T> {
+  const { next, cache, ...rest } = init;
   const res = await fetch(`${BACKEND_URL}${path}`, {
-    ...init,
+    ...rest,
     headers: {
       'Content-Type': 'application/json',
       ...frontendKeyHeaders(),
       ...(init.headers ?? {}),
     },
-    cache: 'no-store',
+    ...(next ? { next } : { cache: cache ?? 'no-store' }),
   });
 
   if (!res.ok) {

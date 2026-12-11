@@ -4,6 +4,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
   type ReactNode,
@@ -31,17 +32,27 @@ interface CartContextValue {
 
 const CartContext = createContext<CartContextValue | null>(null);
 
-export function CartProvider({
-  initialCart,
-  children,
-}: {
-  initialCart: Cart;
-  children: ReactNode;
-}) {
-  const [cart, setCart] = useState<Cart>(initialCart);
+const EMPTY_CART: Cart = { items: [], itemCount: 0, subtotal: 0 };
+
+export function CartProvider({ children }: { children: ReactNode }) {
+  const [cart, setCart] = useState<Cart>(EMPTY_CART);
   const [open, setOpen] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // The layout is static; the cart is loaded once the page is interactive.
+  useEffect(() => {
+    let active = true;
+    fetch('/api/cart', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: Cart | null) => {
+        if (active && data) setCart(data);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const run = useCallback(
     async (action: () => Promise<CartActionResult>) => {

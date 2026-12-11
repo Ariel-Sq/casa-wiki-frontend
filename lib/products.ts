@@ -62,8 +62,18 @@ export function toCatalogProduct(
   };
 }
 
+/**
+ * Catalogue reads are cached for a minute and tagged so the deploy can be
+ * revalidated on demand. Without this every navigation rendered fresh and
+ * hit the backend + Neon, which made the store feel slow.
+ */
+const CATALOG_CACHE = { next: { revalidate: 60, tags: ['catalog'] } };
+
 export async function getCatalogProducts(): Promise<CatalogProduct[]> {
-  const templates = await backendFetch<ProductTemplate[]>('/api/product-templates');
+  const templates = await backendFetch<ProductTemplate[]>(
+    '/api/product-templates',
+    CATALOG_CACHE,
+  );
   return templates
     .filter((t) => t.is_active)
     .map(toCatalogProduct)
@@ -77,7 +87,7 @@ export async function getFeaturedProducts(limit = 8): Promise<CatalogProduct[]> 
 }
 
 export async function getCategories(): Promise<Category[]> {
-  return backendFetch<Category[]>('/api/categories/tree');
+  return backendFetch<Category[]>('/api/categories/tree', CATALOG_CACHE);
 }
 
 export async function getTemplate(
@@ -86,6 +96,7 @@ export async function getTemplate(
   try {
     const template = await backendFetch<ProductTemplate>(
       `/api/product-templates/by-slug/${encodeURIComponent(slugOrId)}`,
+      CATALOG_CACHE,
     );
     // Hidden templates (is_active = false, set from the admin) must not be
     // reachable through a direct product URL either.
