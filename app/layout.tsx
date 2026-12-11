@@ -10,6 +10,7 @@ import { SiteFooter } from '@/components/site-footer';
 import { CartDrawer } from '@/components/cart-drawer';
 import { WhatsAppFab } from '@/components/whatsapp-fab';
 import { JsonLd } from '@/components/json-ld';
+import { Analytics } from '@vercel/analytics/next';
 import { SITE_INDEXABLE, SITE_URL, WHATSAPP_PHONE } from '@/lib/env';
 import {
   CONTACT_EMAIL,
@@ -147,6 +148,7 @@ export default async function RootLayout({
           <SiteFooter />
           <CartDrawer />
           <WhatsAppFab />
+          <Analytics />
         </CartProvider>
       </body>
     </html>
