@@ -56,13 +56,13 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     title: 'Casa Wiki — Muebles de álamo macizo artesanales',
     description:
-      'Diseño consciente para hogares con alma. Muebles de álamo macizo, fabricación nacional y terminación en laca poliuretánica.',
+      'Una buena mesa es mucho más que un mueble. Muebles de álamo macizo, fabricación nacional y terminación en laca poliuretánica.',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Casa Wiki — Muebles de álamo macizo artesanales',
     description:
-      'Diseño consciente para hogares con alma. Muebles de álamo macizo, fabricación nacional y terminación en laca poliuretánica.',
+      'Una buena mesa es mucho más que un mueble. Muebles de álamo macizo, fabricación nacional y terminación en laca poliuretánica.',
   },
 };
 

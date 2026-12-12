@@ -73,7 +73,7 @@ export default async function IngresarPage() {
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="object-cover opacity-35"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-olive-dark/60 via-olive-dark/80 to-[#0a1c33]/95" />
+          <div className="absolute inset-0 bg-gradient-to-b from-olive-dark/60 via-olive-dark/80 to-[#2a2018]/95" />
 
           <div className="relative z-10 flex h-full flex-col">
             <span className="inline-flex w-fit items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-[9.5px] font-semibold uppercase tracking-[0.16em] backdrop-blur">
@@ -113,9 +113,9 @@ export default async function IngresarPage() {
             <Image
               src="/casa-wiki-logo-oficial.png"
               alt="Casa Wiki"
-              width={1774}
-              height={887}
-              className="h-20 w-auto md:h-24"
+              width={1227}
+              height={230}
+              className="h-12 w-auto md:h-14"
             />
             <p className="mt-2 text-[8.5px] font-semibold uppercase tracking-[0.32em] text-muted">
               Mobiliario · Fabricación nacional

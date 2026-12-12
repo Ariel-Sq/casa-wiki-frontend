@@ -1,20 +1,21 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-background: #f8fbfe;
+  /* Warm, rustic palette: ~70% warm white, ~20% beige, ~10% wood/brown/black. */
+  --color-background: #ffffff;
   --color-surface: #ffffff;
-  --color-surface-low: #f1f6fb;
-  --color-surface-mid: #e6eef6;
-  --color-line: #d9e4ef;
-  --color-ink: #10243f;
-  --color-muted: #5b6d82;
-  --color-olive: #72b4e0;
-  --color-olive-dark: #133c72;
-  --color-olive-soft: #d9ecf9;
-  --color-olive-pale: #edf7fd;
-  --color-clay: #2f6fa8;
-  --color-terracotta: #133c72;
-  --color-cream: #eaf3fa;
+  --color-surface-low: #f1ece3;
+  --color-surface-mid: #e8dcc9;
+  --color-line: #dfd4c3;
+  --color-ink: #242321;
+  --color-muted: #6f5f50;
+  --color-olive: #b99a78;
+  --color-olive-dark: #594333;
+  --color-olive-soft: #e8dcc9;
+  --color-olive-pale: #f4eee5;
+  --color-clay: #8c6a4e;
+  --color-terracotta: #594333;
+  --color-cream: #f4eee5;
   --color-whatsapp: #25d366;
   --color-whatsapp-dark: #128c7e;
   --color-whatsapp-soft: #dcf8c6;
@@ -25,8 +26,8 @@
   --radius-card: 1rem;
   --radius-pill: 9999px;
 
-  --shadow-soft: 0 1px 2px rgba(16, 36, 63, 0.04), 0 12px 32px -18px rgba(16, 36, 63, 0.22);
-  --shadow-lift: 0 2px 4px rgba(16, 36, 63, 0.05), 0 24px 48px -24px rgba(16, 36, 63, 0.3);
+  --shadow-soft: 0 1px 2px rgba(36, 35, 33, 0.05), 0 12px 32px -18px rgba(89, 67, 51, 0.18);
+  --shadow-lift: 0 2px 4px rgba(36, 35, 33, 0.06), 0 24px 48px -24px rgba(89, 67, 51, 0.25);
 }
 
 @layer base {
@@ -116,13 +117,13 @@
   }
 
   .btn-primary {
-    background: var(--color-olive);
-    color: var(--color-olive-dark);
+    background: var(--color-ink);
+    color: var(--color-background);
   }
 
   .btn-primary:hover {
     background: var(--color-olive-dark);
-    color: #fff;
+    color: var(--color-background);
   }
 
   .btn-outline {
@@ -149,7 +150,7 @@
   }
 
   .field::placeholder {
-    color: #7b8ba0;
+    color: #8a7a68;
   }
 
   .field:focus {
@@ -173,9 +174,9 @@
 }
 
 @layer utilities {
-  /* Celeste surfaces always carry navy text for contrast. */
+  /* Wood surfaces carry near-black text for readable contrast. */
   .bg-olive.text-white {
-    color: var(--color-olive-dark);
+    color: var(--color-ink);
   }
 }
 

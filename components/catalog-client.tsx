@@ -299,7 +299,7 @@ export function CatalogClient({
             <button
               type="button"
               onClick={() => setView('grid')}
-              className={cn('grid size-7 place-items-center rounded-full', view === 'grid' && 'bg-olive text-white')}
+              className={cn('grid size-7 place-items-center rounded-full', view === 'grid' && 'bg-ink text-white')}
               aria-label="Vista de grilla"
             >
               <LayoutGrid className="size-3.5" />
@@ -307,7 +307,7 @@ export function CatalogClient({
             <button
               type="button"
               onClick={() => setView('list')}
-              className={cn('grid size-7 place-items-center rounded-full', view === 'list' && 'bg-olive text-white')}
+              className={cn('grid size-7 place-items-center rounded-full', view === 'list' && 'bg-ink text-white')}
               aria-label="Vista de lista"
             >
               <List className="size-3.5" />

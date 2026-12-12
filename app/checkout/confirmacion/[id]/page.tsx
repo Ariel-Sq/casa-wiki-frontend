@@ -358,7 +358,7 @@ export default async function ConfirmationPage({
               <PrintButton />
               <Link
                 href="/catalogo"
-                className="inline-flex items-center gap-2 rounded-full bg-olive px-4 py-2.5 text-[11.5px] font-semibold text-white hover:bg-olive-dark"
+                className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-[11.5px] font-semibold text-white hover:bg-olive-dark"
               >
                 <Package className="size-3.5" /> Volver a la tienda
               </Link>

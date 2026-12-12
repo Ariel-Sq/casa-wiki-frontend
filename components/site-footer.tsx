@@ -19,9 +19,9 @@ export function SiteFooter() {
             <Image
               src="/casa-wiki-logo-oficial.png"
               alt="Casa Wiki"
-              width={1774}
-              height={887}
-              className="h-16 w-auto"
+              width={1227}
+              height={230}
+              className="h-12 w-auto"
             />
           </Link>
           <p className="mt-4 max-w-sm text-[13.5px] leading-relaxed text-muted">

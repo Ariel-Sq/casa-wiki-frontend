@@ -35,7 +35,7 @@ export function CartDrawer() {
         aria-label="Cerrar carrito"
       />
 
-      <aside className="animate-drawer absolute inset-y-0 right-0 flex w-full max-w-[460px] flex-col bg-[#fbfdff] shadow-lift">
+      <aside className="animate-drawer absolute inset-y-0 right-0 flex w-full max-w-[460px] flex-col bg-surface shadow-lift">
         <div className="flex items-start justify-between border-b border-line px-6 py-5">
           <div className="flex items-center gap-3">
             <span className="grid size-11 place-items-center rounded-full bg-olive-soft text-olive-dark">

@@ -27,10 +27,10 @@ export function ProductCard({
 
   return (
     <article className="group flex h-full flex-col">
-      <div className="relative overflow-hidden rounded-xl bg-white">
+      <div className="relative overflow-hidden rounded-xl bg-olive-pale p-2.5">
         <Link
           href={`/producto/${product.slug}`}
-          className="relative block aspect-[4/5] w-full"
+          className="relative block aspect-[4/5] w-full overflow-hidden rounded-lg bg-white"
         >
           {product.image ? (
             <Image

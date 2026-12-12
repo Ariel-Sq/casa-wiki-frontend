@@ -2,6 +2,8 @@
 const backend = process.env.BACKEND_URL ?? 'http://localhost:8081';
 
 const nextConfig = {
+  // Lets local checks build into a separate folder so `next dev` keeps working.
+  distDir: process.env.NEXT_DIST_DIR || '.next',
   images: {
     // AVIF/WebP are noticeably lighter than the default, and a long optimizer
     // cache means repeat views serve the image from the edge instead of

@@ -64,7 +64,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40">
-      <div className="bg-olive-dark text-white">
+      <div className="bg-ink text-white">
         <div className="shell flex h-8 items-center justify-center gap-3 text-[10px] font-semibold uppercase tracking-[0.18em] md:text-[11px]">
           <span className="hidden md:inline">20% OFF con efectivo o transferencia</span>
           <span className="hidden md:inline text-white/40">·</span>
@@ -90,10 +90,10 @@ export function SiteHeader() {
               <Image
                 src="/casa-wiki-logo-oficial.png"
                 alt="Casa Wiki"
-                width={1774}
-                height={887}
+                width={1227}
+                height={230}
                 priority
-                className="h-12 w-auto md:h-16"
+                className="h-7 w-auto md:h-9"
               />
             </Link>
           </div>
@@ -235,9 +235,9 @@ export function SiteHeader() {
                 <Image
                   src="/casa-wiki-logo-oficial.png"
                   alt="Casa Wiki"
-                  width={1774}
-                  height={887}
-                  className="h-12 w-auto"
+                  width={1227}
+                  height={230}
+                  className="h-10 w-auto"
                 />
               </Link>
               <button
