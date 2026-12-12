@@ -65,17 +65,20 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40">
       <div className="bg-ink text-white">
-        <div className="shell flex h-8 items-center justify-center gap-3 text-[10px] font-semibold uppercase tracking-[0.18em] md:text-[11px]">
+        <div className="shell flex h-8 items-center justify-center gap-1.5 whitespace-nowrap text-[8px] font-semibold uppercase tracking-[0.06em] md:gap-3 md:text-[11px] md:tracking-[0.18em]">
           <span className="hidden md:inline">20% OFF con efectivo o transferencia</span>
-          <span className="hidden md:inline text-white/40">·</span>
-          <span>6 cuotas fijas con tarjeta</span>
-          <span className="hidden md:inline text-white/40">·</span>
+          <span className="md:hidden">20% OFF efectivo</span>
+          <span className="text-white/40">·</span>
+          <span className="hidden md:inline">6 cuotas fijas con tarjeta</span>
+          <span className="md:hidden">6 cuotas fijas</span>
+          <span className="text-white/40">·</span>
           <span className="hidden md:inline">Coordinación por WhatsApp</span>
+          <span className="md:hidden">Coordinación WhatsApp</span>
         </div>
       </div>
 
       <div className="border-b border-line bg-background/95 backdrop-blur">
-        <div className="shell flex h-[74px] items-center justify-between gap-6">
+        <div className="shell flex h-16 items-center justify-between gap-6 md:h-[74px]">
           <div className="flex items-center gap-3">
             <button
               type="button"

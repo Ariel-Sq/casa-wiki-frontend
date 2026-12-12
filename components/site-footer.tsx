@@ -12,33 +12,33 @@ import {
 
 export function SiteFooter() {
   return (
-    <footer className="mt-20 border-t border-line bg-surface-low">
-      <div className="shell grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-5">
-        <div className="lg:col-span-2">
+    <footer className="mt-12 border-t border-line bg-surface-low md:mt-20">
+      <div className="shell grid grid-cols-2 gap-x-6 gap-y-7 py-9 md:gap-10 md:py-14 lg:grid-cols-5">
+        <div className="col-span-2 lg:col-span-2">
           <Link href="/" aria-label="Casa Wiki" className="inline-flex">
             <Image
               src="/casa-wiki-logo-oficial.png"
               alt="Casa Wiki"
               width={1227}
               height={230}
-              className="h-12 w-auto"
+              className="h-9 w-auto md:h-12"
             />
           </Link>
-          <p className="mt-4 max-w-sm text-[13.5px] leading-relaxed text-muted">
+          <p className="mt-3 max-w-sm text-[12.5px] leading-relaxed text-muted md:mt-4 md:text-[13.5px]">
             Mueblería de álamo macizo con fabricación nacional. Muebles simples,
             resistentes y terminados con laca poliuretánica.
           </p>
-          <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-2 text-[10.5px] font-semibold uppercase tracking-[0.1em] text-olive-dark">
+          <div className="mt-4 hidden items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-2 text-[10.5px] font-semibold uppercase tracking-[0.1em] text-olive-dark sm:inline-flex">
             <Hammer className="size-4" />
             Fabricación nacional
           </div>
         </div>
 
         <div>
-          <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">
+          <h3 className="text-[10px] font-semibold uppercase tracking-[0.14em] text-ink md:text-[11px]">
             Enlaces de compra
           </h3>
-          <ul className="mt-4 space-y-2.5 text-[13px] text-muted">
+          <ul className="mt-3 space-y-2 text-[12.5px] text-muted md:mt-4 md:space-y-2.5 md:text-[13px]">
             <li><Link href="/catalogo" className="hover:text-olive-dark">Colecciones actuales</Link></li>
             <li><Link href="/catalogo?categoria=mesas-de-comedor" className="hover:text-olive-dark">Mesas de comedor</Link></li>
             <li><Link href="/catalogo?categoria=mesas-ratonas" className="hover:text-olive-dark">Mesas ratonas</Link></li>
@@ -48,10 +48,10 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">
+          <h3 className="text-[10px] font-semibold uppercase tracking-[0.14em] text-ink md:text-[11px]">
             Atención al cliente
           </h3>
-          <ul className="mt-4 space-y-2.5 text-[13px] text-muted">
+          <ul className="mt-3 space-y-2 text-[12.5px] text-muted md:mt-4 md:space-y-2.5 md:text-[13px]">
             <li><Link href="/nosotros" className="hover:text-olive-dark">Nosotros</Link></li>
             <li><Link href="/cuenta" className="hover:text-olive-dark">Mis pedidos</Link></li>
             <li><a href="https://wa.me/5491124097141" className="hover:text-olive-dark">Envíos y entregas</a></li>
@@ -59,14 +59,14 @@ export function SiteFooter() {
           </ul>
         </div>
 
-        <div>
-          <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">
+        <div className="col-span-2 lg:col-span-1">
+          <h3 className="text-[10px] font-semibold uppercase tracking-[0.14em] text-ink md:text-[11px]">
             Seguinos
           </h3>
-          <p className="mt-4 text-[13px] leading-relaxed text-muted">
+          <p className="mt-3 text-[12.5px] leading-relaxed text-muted md:mt-4 md:text-[13px]">
             Novedades, lanzamientos y el día a día de Casa Wiki.
           </p>
-          <div className="mt-4 flex items-center gap-4 text-muted">
+          <div className="mt-3 flex items-center gap-4 text-muted md:mt-4">
             <a href="https://wa.me/5491124097141" aria-label="WhatsApp" className="hover:text-olive-dark">
               <WhatsAppIcon className="size-4.5" />
             </a>
@@ -111,7 +111,7 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-line">
-        <div className="shell flex flex-col items-center justify-between gap-3 py-5 text-[10.5px] text-muted md:flex-row">
+        <div className="shell flex flex-col items-center justify-between gap-2 py-4 text-center text-[10px] text-muted md:flex-row md:gap-3 md:py-5 md:text-[10.5px] md:text-left">
           <p>
             © 2026 Casa Wiki. Todos los derechos reservados.{' '}
             <Link href="/terminos" className="underline hover:text-olive-dark">
