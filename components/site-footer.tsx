@@ -12,7 +12,7 @@ import {
 
 export function SiteFooter() {
   return (
-    <footer className="mt-12 border-t border-line bg-surface-low md:mt-20">
+    <footer className="mt-12 border-t border-line bg-surface-low md:mt-20 print:hidden">
       <div className="shell grid grid-cols-2 gap-x-6 gap-y-7 py-9 md:gap-10 md:py-14 lg:grid-cols-5">
         <div className="col-span-2 lg:col-span-2">
           <Link href="/" aria-label="Casa Wiki" className="inline-flex">

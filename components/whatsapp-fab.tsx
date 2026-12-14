@@ -15,7 +15,7 @@ export function WhatsAppFab() {
       )}
       target="_blank"
       rel="noreferrer"
-      className="fixed bottom-5 right-5 z-30 grid size-14 place-items-center rounded-full bg-whatsapp text-white shadow-lift transition-transform hover:-translate-y-0.5 hover:bg-whatsapp-dark"
+      className="fixed bottom-5 right-5 z-30 grid size-14 place-items-center rounded-full bg-whatsapp text-white shadow-lift transition-transform hover:-translate-y-0.5 hover:bg-whatsapp-dark print:hidden"
       aria-label="Escribir por WhatsApp"
     >
       <WhatsAppIcon className="size-7" />

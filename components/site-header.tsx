@@ -63,7 +63,7 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-40">
+    <header className="sticky top-0 z-40 print:hidden">
       <div className="bg-ink text-white">
         <div className="shell flex h-8 items-center justify-center gap-1.5 whitespace-nowrap text-[8px] font-semibold uppercase tracking-[0.06em] md:gap-3 md:text-[11px] md:tracking-[0.18em]">
           <span className="hidden md:inline">20% OFF con efectivo o transferencia</span>

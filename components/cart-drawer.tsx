@@ -27,7 +27,7 @@ export function CartDrawer() {
   const cardTotal = cardPrice(cart.subtotal);
 
   return (
-    <div className="fixed inset-0 z-50">
+    <div className="fixed inset-0 z-50 print:hidden">
       <button
         type="button"
         className="animate-fade absolute inset-0 bg-ink/35 backdrop-blur-[2px]"

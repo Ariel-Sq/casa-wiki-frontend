@@ -9,17 +9,18 @@ import {
   MapPin,
   Package,
   Phone,
+  Printer,
   ShieldCheck,
   Sparkles,
   Truck,
   User,
 } from 'lucide-react';
 import { getOrder } from '@/lib/orders';
+import { deliveryLines, orderReference } from '@/lib/order-format';
 import type { OrderStatus } from '@/lib/types';
 import { formatPrice } from '@/lib/utils';
 import { cardPrice } from '@/lib/pricing';
 import { whatsappUrl } from '@/lib/whatsapp';
-import { PrintButton } from '@/components/print-button';
 import { WhatsAppIcon } from '@/components/whatsapp-icon';
 
 export const dynamic = 'force-dynamic';
@@ -29,34 +30,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-
-/** Structured shipping lines, in the order the courier needs them. */
-function deliveryLines(order: {
-  deliveryAddress: string;
-  deliveryNumber: string;
-  deliveryFloor: string;
-  deliveryApartment: string;
-  deliveryCity: string;
-  deliveryState: string;
-  deliveryPostalCode: string;
-  deliveryNotes: string;
-}): string[] {
-  const lines: string[] = [];
-  const street = [
-    [order.deliveryAddress, order.deliveryNumber].filter(Boolean).join(' '),
-    order.deliveryFloor && `Piso ${order.deliveryFloor}`,
-    order.deliveryApartment && `Depto ${order.deliveryApartment}`,
-  ]
-    .filter(Boolean)
-    .join(', ');
-  if (street) lines.push(street);
-  const locality = [order.deliveryCity, order.deliveryState, order.deliveryPostalCode]
-    .filter(Boolean)
-    .join(' · ');
-  if (locality) lines.push(locality);
-  if (order.deliveryNotes) lines.push(`Referencias: ${order.deliveryNotes}`);
-  return lines;
-}
 
 const STEPS = [
   { title: 'Pedido registrado', copy: 'Pago acreditado u orden enviada al equipo de Casa Wiki.' },
@@ -92,7 +65,7 @@ export default async function ConfirmationPage({
   if (!order) notFound();
 
   const current = stepState(order.status);
-  const reference = order.id.slice(0, 8).toUpperCase();
+  const reference = orderReference(order.id);
   const message = `Hola Casa Wiki, acabo de confirmar mi pedido #${reference} (${order.items
     .map((item) => `${item.name} x${item.quantity}`)
     .join(', ')}). Quisiera coordinar la entrega.`;
@@ -355,7 +328,14 @@ export default async function ConfirmationPage({
               estructura y terminación durante 6 meses.
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-2">
-              <PrintButton />
+              <a
+                href={`/checkout/confirmacion/${order.id}/comprobante?print=1`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2.5 text-[11.5px] font-semibold hover:border-olive hover:text-olive-dark"
+              >
+                <Printer className="size-3.5" /> Descargar comprobante
+              </a>
               <Link
                 href="/catalogo"
                 className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-[11.5px] font-semibold text-white hover:bg-olive-dark"
