@@ -87,3 +87,21 @@ export async function getOrder(id: string): Promise<Order | null> {
     return null;
   }
 }
+
+/**
+ * Fetch an order for the public receipt link the admin shares with the buyer.
+ * Authenticated by the signed token only — no shopper session involved.
+ */
+export async function getOrderForReceipt(
+  id: string,
+  token: string,
+): Promise<Order | null> {
+  try {
+    const order = await backendFetch<BackendOrder>(
+      `/api/orders/receipt/${encodeURIComponent(id)}?token=${encodeURIComponent(token)}`,
+    );
+    return mapOrder(order);
+  } catch {
+    return null;
+  }
+}

@@ -79,5 +79,8 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|api/auth).*)'],
+  // `/comprobante/<id>?t=<token>` is the signed receipt link the admin shares
+  // with buyers on WhatsApp/email: it must work without the site password.
+  // The page itself only renders when the backend accepts the signed token.
+  matcher: ['/((?!_next/static|_next/image|favicon.ico|api/auth|comprobante).*)'],
 };
