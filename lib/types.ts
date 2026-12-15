@@ -92,7 +92,8 @@ export interface Cart {
 
 export interface OrderItem {
   id: string;
-  productVariationId: string;
+  /** Null for a custom (off-catalogue) line on a manual order. */
+  productVariationId: string | null;
   name: string;
   price: number;
   quantity: number;
@@ -159,7 +160,7 @@ export interface BackendOrder {
   depositPaidAt?: string | null;
   items: Array<{
     id: string;
-    productVariationId: string;
+    productVariationId: string | null;
     title: string;
     quantity: number;
     unitPrice: string | number;
