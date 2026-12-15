@@ -57,6 +57,11 @@ export function OrderReceipt({ order }: { order: Order }) {
             <p className="mt-1 text-[11px] font-semibold text-olive-dark">
               {ORDER_STATUS_LABELS[order.status]}
             </p>
+            {isDeposit && order.depositPaidAt ? (
+              <p className="mt-2 inline-flex items-center gap-1 rounded-full border border-green-700/40 bg-green-50 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.12em] text-green-800">
+                ✓ Seña acreditada
+              </p>
+            ) : null}
           </div>
         </header>
 
@@ -163,11 +168,16 @@ export function OrderReceipt({ order }: { order: Order }) {
         </div>
 
         {isDeposit ? (
-          <p className="mt-5 rounded-lg bg-surface-low px-4 py-3 text-[10.5px] leading-relaxed text-muted">
-            {order.depositPaidAt
-              ? 'Seña acreditada. Coordinamos la entrega por WhatsApp.'
-              : 'Los datos para transferir la seña se envían por WhatsApp al confirmar el pedido.'}
-          </p>
+          order.depositPaidAt ? (
+            <p className="mt-5 rounded-lg border border-green-700/40 bg-green-50 px-4 py-3 text-[10.5px] leading-relaxed text-green-900">
+              <strong>Seña acreditada el {formatDate(order.depositPaidAt)}.</strong> Coordinamos
+              la entrega por WhatsApp.
+            </p>
+          ) : (
+            <p className="mt-5 rounded-lg bg-surface-low px-4 py-3 text-[10.5px] leading-relaxed text-muted">
+              Los datos para transferir la seña se envían por WhatsApp al confirmar el pedido.
+            </p>
+          )
         ) : null}
 
         <footer className="mt-7 border-t border-line pt-4 text-[9.5px] leading-relaxed text-muted">
